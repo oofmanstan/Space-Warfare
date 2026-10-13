@@ -587,7 +587,7 @@ local function build_sensing_gui(player)
         type = "frame",
         name = "sensing_frame",
         direction = "vertical",
-        caption = "Remote sensing radar",
+        caption = {"space-warfare-gui.sensing_radar_caption"},
     })
     if gui_location.location == nil then sensing_frame.auto_center = true
     else sensing_frame.location = gui_location.location end
