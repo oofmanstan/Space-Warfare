@@ -1,0 +1,50 @@
+Overview:
+All planets have generally balanced and varied space combat abilities with options for counterplay.
+Considering the geometry of the star system in Factorio, the Nauvis and Gleba unique weapons are more defense-oriented, while the Vulcanus and Fulgora unique weapons are more offense oriented. This is more or less in line with the vanilla planet specific features, with vulcanus and fulgora more focused on offense and Gleba and Nauvis more focused on defense.
+
+Overall Additions:
+[FINISHED]Gun turrets have an alternate fire mode in space which allows them to directly engage enemy ships by firing projectiles offscreen, with those projectiles appearing in front of the enemy ship, able to cause damage. 
+[FINISHED]Ground-based radars can detect enemy ships and send alerts when they are present in orbit.
+[FINISHED]More space locations in the inner solar system such as small asteroid fields with large asteroids and various empty locations (high orbits, approach points, midway points, etc.) to allow for immersive route planning and “blue-water” engagements.
+[FINISHED]Three or more ships of the same team can come together to form a blockade at a location in space. Any enemy ship that goes to the blockade cannot leave until fewer than 3 of the blockading ships remain. A blockade will send a notification alert when encountering an enemy ship.
+[FINISHED]The ship killer kinetic impactor can be launched from a rocket silo on the surface of a planet towards an enemy ship in orbit, dealing instakill damage to the hub. The crafting cost of the impactor is 50 steel, 5 processing units, 10 rocket fuel, and 1 radar.
+
+Nauvis Additions:
+[FINISHED] Nauvis already has uranium ammo and an easy start in space; therefore it does not need a unique weapon.
+
+Vulcanus Additions:
+[FINISHED]Tungsten walls have very high physical resistance and are approximately 5 times as durable as stone walls against typical yellow ammo. The crafting cost of the wall is 5 tungsten carbide, 2 tungsten plates, and 1 stone wall. The wall can be made in a foundry.
+
+Gleba Additions:
+[FINISHED]The bio space mine is used to block space routes and disrupt enemy movement. After being deployed by an inserter into space, it appears on an enemy ship’s screen as a small boxof eggs. Upon being killed by the enemy ship or reaching the bottom of the screen, the box bursts open to release pentapod wrigglers genetically modified to serve as unwitting soldiers in the vacuum of space. The crafting cost of the mine is 5 pentapod eggs, 5 nutrients, 2 electronic circuits, and 5 iron plates. It does not spoil. The mine can be made in a bio-chamber.
+
+Fulgora Additions:
+[FINISHED]The energy discharge capsule launcher shoots a projectile that causes high electric damage in an AOE similar to discharge defense when it hits an enemy ship. The turret can also be set to fire at pentapods to counter bio space mines. The crafting cost of the capsule is 1 discharge defense and 1 supercapacitor. The capsule can be made in an electromagnetic plant.
+
+Aquilo Additions:
+[FINISHED]The actively cooled rocket engine consumes supercooled fuel and oxidizer in order to enable a hotter, more efficient space platform engine. The crafting cost of the engine is 10 quantum processors, 10 steel plates, 20 pipes, and 10 engine units.
+The remote sensing telescope can remotely sense enemy activity and other objects in space.
+
+TODO:
+[FINISHED]Low orbit radar graphics. CAN use earendels radar dish from aai signal transmission with that mod as a dependency.
+[FINISHED]S.K.I. description.
+[FINISHED]Improve real bullets targeting. (relative to ship width)
+[FINISHED]Asteroid field graphics and space location localisation.
+[FINISHED]Make buildings that are destroyed by real bullets damage every tile under them instead of just one.
+[FINISHED]Change placeholder graphics for the orbit discovery techs.
+[FINISHED]Give the vulcanus walls extra electricity resistance.
+[FINISHED]Make turrets keep their target priority settings.
+[FINISHED]Make the minimap view of enemy ships have the right zoom and position.
+[FINISHED]Change placeholder graphics for electric discharge capsule launchers.
+Make the attack button red.
+S.K.I. graphics and icon.
+Make blockades send an alert when an enemy ship is caught in them.
+Add descriptions to items that don't have them yet.
+Make electric discharge capsule launchers able to hit GMO pentapods.
+Fix the force that minimaps are rendered as.
+Figure out why planets arent showing in their orbits.
+Make the remote sensing telescope show the number of mines at a space location or connection
+Make the attack gui cameras persistent when on_space_platform_state_changed is triggered
+Remote sensing telescope graphics and icon.
+Test the living crap out of it.
+
