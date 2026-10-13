@@ -281,7 +281,6 @@ local function ship_view_cam(platform, element)
             distance_bar.style.horizontally_stretchable = true
             distance_bar.value = distance_value
             distance_bar.caption = math.floor(platform.space_connection.length * distance_value) .. " km"
-            --TODO: ADD DISTANCE LABEL IN KM
         end
         element.parent.parent.tags = {open = true}
         local min_x = storage.platform_dimensions[platform.index].left
