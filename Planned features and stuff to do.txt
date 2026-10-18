@@ -36,6 +36,8 @@ TODO:
 [FINISHED]Make turrets keep their target priority settings.
 [FINISHED]Make the minimap view of enemy ships have the right zoom and position.
 [FINISHED]Change placeholder graphics for electric discharge capsule launchers.
+[FINISHED]Make the attack gui cameras persistent when on_space_platform_state_changed is triggered.
+[FINISHED]Make the remote sensing telescope show the number of mines at a space location or connection
 Make the attack button red.
 S.K.I. graphics and icon.
 Make blockades send an alert when an enemy ship is caught in them.
@@ -43,8 +45,6 @@ Add descriptions to items that don't have them yet.
 Make electric discharge capsule launchers able to hit GMO pentapods.
 Fix the force that minimaps are rendered as.
 Figure out why planets arent showing in their orbits.
-Make the remote sensing telescope show the number of mines at a space location or connection
-Make the attack gui cameras persistent when on_space_platform_state_changed is triggered
 Remote sensing telescope graphics and icon.
 Test the living crap out of it.
 
