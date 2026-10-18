@@ -30,8 +30,75 @@ local function get_blockaded(platform)
     end
 end
 
+--HELPER FUNCTION FOR CAMERA
+local function ship_view_cam(platform, element)
+    if platform.valid and element.parent.parent.name == platform.name then
+        --game.print("platform ID found")
+        if platform.space_connection then
+            local captions = {}
+            local distance_value
+            if platform.last_visited_space_location == platform.space_connection.from then
+                captions = {platform.space_connection.from.localised_name, platform.space_connection.to.localised_name}
+                distance_value = platform.distance
+            else 
+                captions = {platform.space_connection.to.localised_name, platform.space_connection.from.localised_name}
+                distance_value = 1 - platform.distance
+            end
+            local distance_flow = element.parent.add{type = "flow", name = "distance_flow", direction = "horizontal"}
+            distance_flow.style.left_padding = 8
+            distance_flow.style.right_padding = 8
+            distance_flow.add{type = "label", name = "from_label", style = "bold_label", caption = captions[1]}
+            local distance_bar = distance_flow.add{type = "progressbar", name = "distance_bar", style = "achievement_progressbar"}
+            distance_flow.add{type = "label", name = "to_label", style = "bold_label", caption = captions[2]}
+            distance_bar.style.horizontally_stretchable = true
+            distance_bar.value = distance_value
+            distance_bar.caption = math.floor(platform.space_connection.length * distance_value) .. " km"
+        end
+        element.parent.parent.tags = {open = true}
+        local min_x = storage.platform_dimensions[platform.index].left
+        local max_x = storage.platform_dimensions[platform.index].right
+        local min_y = storage.platform_dimensions[platform.index].top
+        local max_y = storage.platform_dimensions[platform.index].bottom
+        local position = {(min_x + max_x) / 2, (min_y + max_y) / 2}
+        --position[1] = position[1] + 0.5
+        --position[2] = position[2] + 0.5
+        local zoom
+        if (max_x - min_x) >= (max_y - min_y) then
+            zoom = 3.5 / (max_x - min_x)
+        else
+            zoom = 3.5 / (max_y - min_y)
+        end
+        zoom = zoom * (element.tags.height / 200)
+        local camera_box = element.parent.add{type = "frame", name = "camera_box"}
+        camera_box.style.minimal_width = 200
+        camera_box.style.horizontally_stretchable = true
+        camera_box.style.minimal_height = element.tags.height
+        local camera
+        --TODO: FIX THE MINIMAP FORCE
+        if zoom < .1 then
+            zoom = zoom * 64
+            camera = camera_box.add{type = "minimap", force = force.name, position = position, zoom = zoom, style = "my_minimap_style", surface_index = platform.surface.index}
+        else
+            camera = camera_box.add{type = "camera", position = position, zoom = zoom, style = "my_camera_style", surface_index = platform.surface.index}
+        end
+    end
+end
+
 local function build_combat_buttons(player)
     local list_table = player.gui.relative.frame.list_frame
+    if list_table == nil then
+        game.print("vro")
+        return true 
+    end
+    local camera_open_list = {open = false}
+    if player.gui.relative.frame then
+        local scroll_pane = list_table.list_scroll_pane
+        for num, platform_controls_flow in pairs(scroll_pane.children) do
+            if platform_controls_flow.tags.open == true then
+                camera_open_list[platform_controls_flow.name] = {open = true}
+            end
+        end
+    end
     if list_table ~= nil then list_table.clear() end
     local scroll_pane = list_table.add{type = "scroll-pane", name = "list_scroll_pane", horizontal_scroll_policy = "never", vertical_scroll_policy = "always"}
     scroll_pane.style.minimal_width = 232
@@ -72,6 +139,11 @@ local function build_combat_buttons(player)
                             attack_button.toggled = true
                         elseif storage.platform_dummies[player_view].source_surface == player.surface.platform and storage.platform_dummies[player_view].target_surface ~= platform then
                             attack_button.enabled = false
+                        end
+                    end
+                    if camera_open_list[platform_controls_flow.name] then
+                        if camera_open_list[platform_controls_flow.name].open == true then
+                            ship_view_cam(platform, platform_button)
                         end
                     end
                     detected_platforms_counter = detected_platforms_counter + 1
@@ -257,60 +329,6 @@ script.on_event(defines.events.on_pre_surface_deleted, function(event)
         end
     end
 end)
-
---HELPER FUNCTION FOR CAMERA
-local function ship_view_cam(platform, element)
-    if platform.valid and element.parent.parent.name == platform.name then
-        --game.print("platform ID found")
-        if platform.space_connection then
-            local captions = {}
-            local distance_value
-            if platform.last_visited_space_location == platform.space_connection.from then
-                captions = {platform.space_connection.from.localised_name, platform.space_connection.to.localised_name}
-                distance_value = platform.distance
-            else 
-                captions = {platform.space_connection.to.localised_name, platform.space_connection.from.localised_name}
-                distance_value = 1 - platform.distance
-            end
-            local distance_flow = element.parent.add{type = "flow", name = "distance_flow", direction = "horizontal"}
-            distance_flow.style.left_padding = 8
-            distance_flow.style.right_padding = 8
-            distance_flow.add{type = "label", name = "from_label", style = "bold_label", caption = captions[1]}
-            local distance_bar = distance_flow.add{type = "progressbar", name = "distance_bar", style = "achievement_progressbar"}
-            distance_flow.add{type = "label", name = "to_label", style = "bold_label", caption = captions[2]}
-            distance_bar.style.horizontally_stretchable = true
-            distance_bar.value = distance_value
-            distance_bar.caption = math.floor(platform.space_connection.length * distance_value) .. " km"
-        end
-        element.parent.parent.tags = {open = true}
-        local min_x = storage.platform_dimensions[platform.index].left
-        local max_x = storage.platform_dimensions[platform.index].right
-        local min_y = storage.platform_dimensions[platform.index].top
-        local max_y = storage.platform_dimensions[platform.index].bottom
-        local position = {(min_x + max_x) / 2, (min_y + max_y) / 2}
-        --position[1] = position[1] + 0.5
-        --position[2] = position[2] + 0.5
-        local zoom
-        if (max_x - min_x) >= (max_y - min_y) then
-            zoom = 3.5 / (max_x - min_x)
-        else
-            zoom = 3.5 / (max_y - min_y)
-        end
-        zoom = zoom * (element.tags.height / 200)
-        local camera_box = element.parent.add{type = "frame", name = "camera_box"}
-        camera_box.style.minimal_width = 200
-        camera_box.style.horizontally_stretchable = true
-        camera_box.style.minimal_height = element.tags.height
-        local camera
-        --TODO: FIX THE MINIMAP FORCE
-        if zoom < .1 then
-            zoom = zoom * 64
-            camera = camera_box.add{type = "minimap", force = force.name, position = position, zoom = zoom, style = "my_minimap_style", surface_index = platform.surface.index}
-        else
-            camera = camera_box.add{type = "camera", position = position, zoom = zoom, style = "my_camera_style", surface_index = platform.surface.index}
-        end
-    end
-end
 
 script.on_event(defines.events.on_gui_click, function(event)
     if event.element.type == "frame" then return end
@@ -564,7 +582,7 @@ script.on_event(defines.events.on_space_platform_mined_tile, function(event)
 end)
 
 --BUILD SENSING GUI
-local function build_sensing_gui(player)
+local function build_sensing_gui(player, entity)
     local camera_open_list = {open = false}
     local gui_location = {location = nil}
     if player.gui.screen.sensing_frame then
@@ -645,8 +663,32 @@ local function build_sensing_gui(player)
         location_connection_frame.style.right_padding = 8
         location_connection_frame.style.top_padding = 8
         location_connection_frame.style.bottom_padding = 8
-        --location_connection_frame.style = "subheader_frame"
-        --location_connection_frame.style.rich_text_setting = defines.rich_text_setting.disabled
+
+        --SHOW MINES AT SPACE LOCATION OR CONNECTION
+        if storage.space_mines[adjecent_location_or_connection[1]] then
+            if storage.space_mines[adjecent_location_or_connection[1]].amount > 0 then
+                local mines = storage.space_mines[adjecent_location_or_connection[1]].amount
+                --AMOUNT OF COLD FLOUROKETONE IN BUFFER DETERMINES PRECISION OF MINE COUNTER
+                local fluid
+                if not entity.get_fluid(1) then fluid = 1
+                else fluid = entity.get_fluid(1).amount end
+                local ratio = 40 / fluid
+                local modifier = math.random(-ratio, ratio)
+                local low = math.floor(((mines + modifier)/ratio) - 1)
+                local high = math.floor(((mines + modifier)*ratio) + 1)
+                if low < 1 then low = 1 end
+                local minefield_label = location_connection_frame.add{
+                    type = "label",
+                    name = "minefield_label",
+                    caption={"", {"space-warfare-gui.minefield"}, " ", low, " - ", high},
+                    style = "bold_label"
+                }
+                minefield_label.style.left_padding = 8
+                minefield_label.style.right_padding = 8
+                minefield_label.style.top_padding = 2
+                minefield_label.style.bottom_padding = 8
+            end
+        end
         for _, force in pairs(game.forces) do
             if force.platforms then
                 for _, platform in pairs(force.platforms) do
@@ -689,16 +731,16 @@ script.on_event(prototypes.recipe["cooling"].on_crafted_event, function(event)
     else storage.radar_timer[event.entity.surface.platform.index].ticks_remaining = 60*10 end
     for _, player in pairs(game.forces[event.entity.force.name].players) do
         if event.entity.surface == player.surface and player.gui.screen.sensing_frame then
-            build_sensing_gui(player)
+            build_sensing_gui(player, event.entity)
         end
     end
 end)
 
 --TOGGLE SENSING GUI
-local function toggle_sensing_gui(player)
+local function toggle_sensing_gui(player, entity)
     local sensing_frame = player.gui.screen.sensing_frame
     if sensing_frame == nil then
-        build_sensing_gui(player)
+        build_sensing_gui(player, entity)
     else
         sensing_frame.destroy()
     end        
@@ -708,7 +750,7 @@ script.on_event(defines.events.on_gui_opened, function(event)
     if event.gui_type == defines.gui_type.entity then
         if event.entity.name == "sensing-radar" then
             local player = game.get_player(event.player_index)
-            toggle_sensing_gui(player)
+            toggle_sensing_gui(player, event.entity)
         end
     end
 end)

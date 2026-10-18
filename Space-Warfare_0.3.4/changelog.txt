@@ -5,7 +5,7 @@ Date: 13. 10. 2026
   Bugfixes:
   Major Features:
     - Added a unique item for aquilo: Actively cooled thruster. Actively cooled thrusters have triple the thrust and 50% better fuel efficiency of normal thrusters and require supercooled fuel and supercooled oxidizer to run.
-    - Added a unique item for aquilo: TODO: sensing radar description.
+    - Added a unique item for aquilo: Remote sensing telescope. The remote sensing telescope can remotely sense enemy activity and other objects in space.
 ---------------------------------------------------------------------------------------------------
 Version: 0.3.3
 Date: 08. 10. 2026

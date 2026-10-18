@@ -16,14 +16,14 @@ local sensing_radar =
             production_type = "input",
             pipe_picture = pipecoverspictures(),
             pipe_covers = pipecoverspictures(),
-            volume = 10,
+            volume = 500,
             pipe_connections = {{ flow_direction = "input", direction = defines.direction.south, position = {1, 1} }},
         },
         {
             production_type = "output",
             pipe_picture = pipecoverspictures(),
             pipe_covers = pipecoverspictures(),
-            volume = 10,
+            volume = 500,
             pipe_connections = {{ flow_direction = "output", direction = defines.direction.south, position = {-1, 1} }},
         },
     },
@@ -31,6 +31,7 @@ local sensing_radar =
     animation_progress = 0.5,
     animation =
     {
+        --TODO: CHANGE THESE SPRITES TO BE GOOD AND NOT CRINGE
         north = {
             filename = "__Space-Warfare__/graphics/entity/sensing_radar/radar-north.png",
             width = 196,
@@ -123,7 +124,7 @@ data:extend({
         type = "item",
         name = "sensing-radar",
         stack_size = 1,
-        icon = "__base__/graphics/icons/big-electric-pole.png",
+        icon = "__base__/graphics/icons/big-electric-pole.png", --TODO: CHANGE THIS TO A CUSTOM ICON
         subgroup = "space-related",
         weight = 1000000,
         place_result = "sensing-radar"
@@ -131,7 +132,7 @@ data:extend({
     {
         type = "recipe",
         name = "sensing-radar",
-        icon = "__base__/graphics/icons/big-electric-pole.png",
+        icon = "__base__/graphics/icons/big-electric-pole.png", --TODO: CHANGE THIS TO A CUSTOM ICON
         energy_required = 20,
         enabled = true,
         ingredients =
@@ -148,8 +149,8 @@ data:extend({
         name = "cooling",
         categories = {"sensing"},
         icon = "__Space-Warfare__/graphics/icons/snowflake.png",
-        ingredients = {{type = "fluid", name = "fluoroketone-cold", amount = 1, temperature = -150, ignored_by_stats = 1}},
-        results = {{type = "fluid", name = "fluoroketone-hot", amount = 1, ignored_by_stats = 1}},
+        ingredients = {{type = "fluid", name = "fluoroketone-cold", amount = 10, temperature = -150, ignored_by_stats = 10}},
+        results = {{type = "fluid", name = "fluoroketone-hot", amount = 10, ignored_by_stats = 10}},
         raise_on_crafted = true,
     },
 })
