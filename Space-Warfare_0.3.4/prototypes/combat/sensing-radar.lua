@@ -83,7 +83,7 @@ local sensing_radar =
         }
     }
     },
-    collision_box = {{-1.2, -15.2}, {1.2, 1.2}},
+    collision_box = {{-1.2, -14.2}, {1.2, 1.2}},
     collision_mask = {layers={is_object = true, is_lower_object = true, transport_belt = true}},
     max_health = 600,
     minable = {mining_time = 0.2, result = "sensing-radar"},

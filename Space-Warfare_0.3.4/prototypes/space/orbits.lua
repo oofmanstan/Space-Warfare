@@ -50,6 +50,8 @@ local Approach =
 --ORBITAL LOCATIONS 
 for _, planet in pairs(PlanetsList) do
     local parent_planet = data.raw["planet"][planet.name]
+    planet_radius = parent_planet.platform_surface_render_parameters.platform_backdrop.radius
+    planet_position = parent_planet.platform_surface_render_parameters.platform_backdrop.position
     for num, orbit in pairs(OrbitsList) do
         local name = planet.name .. orbit.name
         local orientation = orbit.orientation + _ / 5 + 0.33
@@ -90,7 +92,7 @@ for _, planet in pairs(PlanetsList) do
                 }
             }
         }
-        orbits[planet.name .. orbit.name].platform_surface_render_parameters.platform_backdrop.radius = parent_planet.platform_surface_render_parameters.platform_backdrop.radius / 2
+        orbits[planet.name .. orbit.name].platform_surface_render_parameters.platform_backdrop.radius = planet_radius / 2
         PlanetsLib:extend({orbits[name]})
     end
     for num = 1, planet.approachnum do
@@ -129,10 +131,13 @@ for _, planet in pairs(PlanetsList) do
                 },
             }
         }
-        orbits[planet.name .. "-approach-" .. num].platform_surface_render_parameters.platform_backdrop.radius = parent_planet.platform_surface_render_parameters.platform_backdrop.radius / 4
+        orbits[planet.name .. "-approach-" .. num].platform_surface_render_parameters.platform_backdrop.radius = planet_radius / 4
         orbits[planet.name .. "-approach-" .. num].platform_surface_render_parameters.platform_backdrop.position = { 0 , -200}
         PlanetsLib:extend({orbits[name]})
     end
+    parent_planet.platform_surface_render_parameters.platform_backdrop.radius = planet_radius
+    parent_planet.platform_surface_render_parameters.platform_backdrop.position = planet_position
+    data:extend{parent_planet}
 end
 --ORBITAL LOCATION TECHS
 for _, planet in pairs(PlanetsList) do
