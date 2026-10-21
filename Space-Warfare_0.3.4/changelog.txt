@@ -3,6 +3,9 @@
 Version: 0.3.4
 Date: 13. 10. 2026
   Bugfixes:
+    - Fixed a bug that caused the planet backdrop to be extremely small in orbit of all planets when it should have been unchanged.
+  Minor Features:
+    - Camera views in the attack gui no longer refresh and dissapear when unrelated space platforms change states.
   Major Features:
     - Added a unique item for aquilo: Actively cooled thruster. Actively cooled thrusters have triple the thrust and 50% better fuel efficiency of normal thrusters and require supercooled fuel and supercooled oxidizer to run.
     - Added a unique item for aquilo: Remote sensing telescope. The remote sensing telescope can remotely sense enemy activity and other objects in space.
