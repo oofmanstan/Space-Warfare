@@ -39,12 +39,18 @@ TODO:
 [FINISHED]Make the attack gui cameras persistent when on_space_platform_state_changed is triggered.
 [FINISHED]Make the remote sensing telescope show the number of mines at a space location or connection
 [FINISHED]Figure out why planets arent showing in their orbits.
-Make the attack button red.
+[FINISHED]Add descriptions to items that don't have them yet.
+[FINISHED]Make blockades send an alert when an enemy ship is caught in them.
+[FINISHED]Make the attack button red.
 S.K.I. graphics and icon.
-Make blockades send an alert when an enemy ship is caught in them.
-Add descriptions to items that don't have them yet.
 Make electric discharge capsule launchers able to hit GMO pentapods.
 Fix the force that minimaps are rendered as.
 Remote sensing telescope graphics and icon.
 Test the living crap out of it.
 
+FOR POTENTIAL FUTURE AUTOMATION UPDATE
+Make fleet movement possible (ships would follow a flagship)
+Make warship automation possible
+Make fleet firing rules possible (ships would shoot at whatever a flagship shoots at)
+Make automatically built ships automatically move to a designated location
+Decide weather or not to make it slave/master rules or equal authority rules for fleet movement
