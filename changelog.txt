@@ -1,0 +1,171 @@
+---------------------------------------------------------------------------------------------------
+Version: 0.5.5
+Date: 30. 11. 2026
+  Bugfixes:
+    - Removed some debug stuff from S.K.I. launches.
+---------------------------------------------------------------------------------------------------
+Version: 0.5.4
+Date: 30. 11. 2026
+  Bugfixes:
+    - Fixed an issue involving mods that delete space routes that are otherwise expected to exist.
+    - Increased the impact resistance of cargo bays to improve looting from ships with cargo bays.
+    - Fixed a bug that caused any S.K.I. of higher than normal quality to not work.
+  Minor Features:
+    - When a space platform is killed in orbit of a planet and there is not enough room in the enemy space platforms in orbit of that planet, the extra loot drops to the surface of the planet rather than being destroyed.
+---------------------------------------------------------------------------------------------------
+Version: 0.5.3
+Date: 29. 11. 2026
+  Bugfixes:
+    - Fixed a crash when launching the S.K.I. while a platform that is requesting a starter pack is in orbit.
+  Minor Features:
+    - Slightly nerfed the damage of the S.K.I. Higher than normal rarity space platforms are now able to survive up to two hits before dying, However the explosion will still damage the buildings around them.
+---------------------------------------------------------------------------------------------------
+Version: 0.5.2
+Date: 29. 11. 2026
+  Bugfixes:
+    - Fixed a crash when launching space platform starter packs.
+    - Fixed multiple issues with the design of the Drone.
+    - Improved performance of PVE ship spawning.
+---------------------------------------------------------------------------------------------------
+Version: 0.5.1
+Date: 28. 11. 2026
+  Bugfixes:
+    - Fixed custom commands sending feedback messages to every player in the game.
+    - Removed debug messages related to PVE progression.
+---------------------------------------------------------------------------------------------------
+Version: 0.5.0
+Date: 28. 11. 2026
+  Bugfixes:
+    - Fixed wrong date format in the previous changelog.
+    - Fixed a crash when an asteroid damaged a modded entity.
+    - Fixed unwanted space connections between Fulgora and the solar system edge being added by recomended dependancy Redrawn Space Connections.
+    - Fixed a bug that caused admins spectating platforms of an enemy force to have space platforms belonging to the wrong teams visible in the combat gui.
+    - Fixed a bug that caused ships to show as black screens instead of a camera view or a minimap in the combat gui in certain situations.
+    - Updated dependancy minimum versions.
+  Minor Features:
+    - Slightly buffed the physical damage resistance of tungsten reinforced walls.
+    - Increased the number of large asteroids that spawn at the calamity and catastrophe asteroid fields.
+    - Increased the distance of the calamity and catastrophe asteroid fields from everything else around them so that space platforms avoid them when pathfinding across the inner solar system.
+    - Space platforms now revert to automatic mode after breaking a blockade if they were in automatic mode when they entered the blockade.
+    - Changed the asteroids that spawn at the shattered planet. (Enabled only when PVE is turned on)
+    - Added some commands for admin use in PVE.
+  Major Features:
+    - Added the Fire control system. A Fire control system placed on a space platform will cause the platform to automatically engage any enemy platforms at its location in ship-to-ship combat. This building can also output the number of enemy ships to the circuit network when connected with a wire.
+    - Added looting. When a ship is killed, its loot will be divided amongst all enemy ships at its space loaction.
+    - Added PVE enemies and a setting to turn them on that is disabled by default.
+    - Added a new enemy: Drone. The Drone slowly makes its way around the inner solar system, threatening unarmed and unarmored platforms with its small gun battery.
+    - Added a new enemy: Gunship. The Gunship uses its high propellant and ammunition production capacity to speed around the inner solar system. Its guns and armor make it a real threat to any ship that is not sufficiently prepared for battle. When it detectes a player ship, it will stop and stand guard at its current location.
+    - Added a new enemy: Ambusher. The Ambusher stockpiles piercing ammo while waiting for player ships to come close.
+    - Added a new enemy: Inquisitor. The Inquisitor is heavily armed and armored. It only picks fights that it thinks it can win, so travel in pairs until your ships are powerful enough to face it.
+    - Added a new pair of enemies: The Calamity and Catastrophe Destroyers. These named enemies reside in the asteroid fields that bear the same names as them. They have extremely powerful offensive and defiensive capabilities, however they prioritize self-preservation over inflicting harm on the player. When the player encounters them inside of the asteroid fields, the Destroyer will immediately flee the battle and instead attack the players most vulnerable ships.
+    - Added a new enemy: Enforcer. Enforcers blockade the planet Aquilo. Individually they are not particularly powerful, but they do not fight individually. Exercise caution and prepare for war when traveling to Aquilo for the first time.
+    - Added a secret endgame PVE challenge and reward.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.1
+Date: 13. 11. 2026
+  Bugfixes:
+    - Fixed turrets several hundred tiles away from the space platform hub not firing at enemy ships.
+    - Fixed high quality turrets becoming normal quality when firing at other ships.
+    - Added missing description to the Bioflux aerosolization recipe.
+  Major Features:
+    - Added the ability for modded gun turrets that use bullets to fire at other ships.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.0
+Date: 4. 11. 2026
+  Bugfixes:
+    - Fixed a bug causing the Ship-killer kinetic impactor, Low orbit scanner, and Cooling recipes to be visible without having recearched them.
+  Minor Features:
+    - Added Redrawn Space Connections as a recommended dependency.
+  Major Features:
+    - Added compatability for Redrawn Space Connections.
+    - Modded planets now have high orbit and approach locations. (It is recommended to have Redrawn Space Connections enabled when modded planets are present)
+---------------------------------------------------------------------------------------------------
+Version: 0.3.7
+Date: 31. 10. 2026
+  Bugfixes:
+    - Fixed a crash caused by two space platforms having the same name.
+    - Fixed the bug causing bullets to impede the placement of blueprints on space platforms that are firing at an enemy space platform.
+    - Fixed a bug that made the bullets shooting from gun turrets not spawn at the intended position.
+---------------------------------------------------------------------------------------------------
+Version: 0.3.6
+Date: 28. 10. 2026
+  Bugfixes:
+    - Electric capsule launchers can now damage GMO pentapods.
+    - Fixed a crash when a player was created under any circumstances.
+---------------------------------------------------------------------------------------------------
+Version: 0.3.5
+Date: 26. 10. 2026
+  Bugfixes:
+    - Added a missing technology for the remote sensing telescope.
+    - Fixed tungsten walls dropping regular stone walls when mined.
+    - Telescopes no longer show the ship they are on in the telescope UI.
+    - Fixed a crash when other mods that add resistances to asteroids try to edit the bio space mine.
+  Minor Features:
+    - Added decriptions to all technologies.
+    - Blockades now send alerts when an enemy ship gets caught in them.
+    - Made the attack button red.
+---------------------------------------------------------------------------------------------------
+Version: 0.3.4
+Date: 13. 10. 2026
+  Bugfixes:
+    - Fixed a bug that caused the planet backdrop to be extremely small in orbit of all planets when it should have been unchanged.
+  Minor Features:
+    - Camera views in the attack gui no longer refresh and dissapear when unrelated space platforms change states.
+  Major Features:
+    - Added a unique item for aquilo: Actively cooled thruster. Actively cooled thrusters have triple the thrust and 50% better fuel efficiency of normal thrusters and require supercooled fuel and supercooled oxidizer to run.
+    - Added a unique item for aquilo: Remote sensing telescope. The remote sensing telescope can remotely sense enemy activity and other objects in space.
+---------------------------------------------------------------------------------------------------
+Version: 0.3.3
+Date: 08. 10. 2026
+  Bugfixes:
+    - Fixed the attack gui. (broken by a recent factorio update I think, anyway it works now)
+---------------------------------------------------------------------------------------------------
+Version: 0.3.2
+Date: 07. 10. 2026
+  Minor Features:
+    - Improved graphics for the bio space mine.
+    - Turrets now retain previous target priorities when untargeting an enemy ship.
+  Bugfixes:
+    - Fixed minimap view of enemy ships being zoomed out extremely far.
+---------------------------------------------------------------------------------------------------
+Version: 0.3.1
+Date: 04. 10. 2026
+  Bugfixes:
+    - Fixed a crash related to changes in how the dependancy PlanetsLib handles orbits relative to planets.
+---------------------------------------------------------------------------------------------------
+Version: 0.3.0
+Date: 03. 10. 2026
+  Major Features:
+    - Added a unique weapon for Vulcanus: Tungsten walls. Tungsten walls have very high physical resistance.
+      The crafting cost of the wall is 5 tungsten carbide, 2 tungsten plates, and 1 stone wall. The wall can be made in a foundry.
+    - Added a unique weapon for Gleba: Bio space mines. The bio space mine is used to block space routes and disrupt enemy movement. 
+      After being deployed by an inserter into space, it appears on an enemy ship’s screen as a small green box.
+      Upon being killed by the enemy ship or reaching the bottom of the screen, the box bursts open to release pentapod wrigglers genetically modified to serve as unwitting soldiers in the vacuum of space.
+      The crafting cost of the mine is 5 pentapod eggs, 5 nutrients, 2 electronic circuits, and 5 iron plates. It does not spoil. The mine can be made in a bio-chamber.
+    - Added a unique weapon for Fulgora: Energy discharge capsule launchers. The energy discharge capsule launcher shoots a projectile that causes high electric damage in an AOE similar to discharge defense when it hits an enemy ship.
+      The turret can also be set to fire at pentapods to counter bio space mines. The crafting cost of the capsule is 1 discharge defense and 2 supercapacitors. The capsule can be made in an electromagnetic plant.
+  Bugfixes:
+    - Fixed the blockades feature not allowing ships to leave space locations even when there is no blockade.
+    - Improved ship-size related targeting.
+---------------------------------------------------------------------------------------------------
+Version: 0.2.1
+Date: 27. 09. 2026
+  Minor Features:
+    - Added description for the Ship-killer Kinetic Impactor.
+    - Added localisation for space location unlocking techs and changed their icons.
+  Bugfixes:
+    - Hid the AAI buildings (from the dependancy AAI Signal Transmission) from the factoriopedia and the
+      tech tree.
+---------------------------------------------------------------------------------------------------
+Version: 0.2.0
+Date: 26. 09. 2026
+  Major Features:
+    - Initial release.
+    - Added more space locations.
+    - Gun turrets can be used for ship-to-ship combat at space locations.
+    - Enemy ships are visible in a dropdown accessed from the space platform hub gui.
+    - Blockades are formed when three or more ships of the same team come together in one space location.
+    - The low orbit scanner can issue alerts when a ship of an enemy team is in orbit above the planet it is
+      on.
+    - The Ship-killer Kinetic Impactor (S.K.I) can be launched into orbit from a rocket silo, and will
+      instantly destroy a random ship in low orbit of the planet.
