@@ -3,6 +3,7 @@ Version: 0.5.6
 Date: 2026-12-02
   Bugfixes:
     - Modified the schedule of the Drone to make encounters more frequent.
+    - Fixed an issue causing NPC ships to occasionaly not drop the correct loot.
 ---------------------------------------------------------------------------------------------------
 Version: 0.5.5
 Date: 02. 12. 2026
