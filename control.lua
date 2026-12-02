@@ -879,11 +879,9 @@ end)
 
 script.on_event(defines.events.on_cargo_pod_finished_ascending, function(event)
     local is_SKI = false
-    if event.cargo_pod.get_inventory(defines.inventory.cargo_unit).get_item_count_filtered("ship-killer-impactor", "normal") then is_SKI = true end
-    if event.cargo_pod.get_inventory(defines.inventory.cargo_unit).get_item_count_filtered("ship-killer-impactor", "uncommon") then is_SKI = true end
-    if event.cargo_pod.get_inventory(defines.inventory.cargo_unit).get_item_count_filtered("ship-killer-impactor", "rare") then is_SKI = true end
-    if event.cargo_pod.get_inventory(defines.inventory.cargo_unit).get_item_count_filtered("ship-killer-impactor", "epic") then is_SKI = true end
-    if event.cargo_pod.get_inventory(defines.inventory.cargo_unit).get_item_count_filtered("ship-killer-impactor", "legendary") then is_SKI = true end
+    local pod_inventory = event.cargo_pod.get_inventory(defines.inventory.cargo_unit).get_contents()
+    local name = pod_inventory[1].name
+    if name == "ship-killer-impactor" then is_SKI = true end
     if event.launched_by_rocket == true and is_SKI == true then
         --game.print("S.K.I. Launched.")
         local platforms_list = {}
