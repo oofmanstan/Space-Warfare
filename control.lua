@@ -735,53 +735,47 @@ script.on_event(defines.events.on_entity_died, function(event)
     end
     --MAKE SPACE PLATFORM HUBS DROP LOOT TO THE ENEMIES AND PLANET
     if event.entity.name == "space-platform-hub" then
-        --game.print("doing loot stuff")
         local loot = event.entity.get_inventory(defines.inventory.hub_main)
+        local loot_count = #loot - loot.count_empty_stacks(true)
         local enemies = get_enemies(event.entity.surface.platform.space_location, event.entity.force)
-        local enemies_spaces = {}
-        local space = 0
-        local counter = 0
-        for key, enemy in pairs(enemies) do
-            local num = enemy.hub.get_inventory(defines.inventory.hub_main).count_empty_stacks()
-            space = space + num
-            enemies_spaces[key] = num
+        local destinations = {}
+        local total_free_space = 0
+        for _, enemy in pairs(enemies) do
+            local free_space = enemy.hub.get_inventory(defines.inventory.hub_main).count_empty_stacks()
+            table.insert(destinations, {platform = enemy, space = free_space})
+            total_free_space = total_free_space + free_space
         end
-        --game.print("#loot = " .. (#loot - loot.count_empty_stacks()))
-        if space ~= 0 then
-            local ratio = (#loot - loot.count_empty_stacks()) / space
-            --game.print("#loot = " .. (#loot - loot.count_empty_stacks()))
-            --game.print("space = " .. space)
-            --game.print("ratio = " .. ratio)
-            local num2 = 0
-            for key in pairs(enemies_spaces) do
-                --game.print("space in enemy #" .. key .. " = " .. enemies_spaces[key])
-                local num = math.ceil(ratio * enemies_spaces[key])
-                num2 = num2 + num
-            end
-            --game.print("num2 = " .. num2)
-            for key, enemy in pairs(enemies) do
-                local num = math.ceil(ratio * enemies_spaces[key])
-                for i = 1, math.ceil(num / 10) do
-                    local cargo_pod = enemy.hub.create_cargo_pod{}
-                    if cargo_pod ~= nil then
-                        local pod_inventory = cargo_pod.get_inventory(defines.inventory.cargo_unit)
-                        for j = 1, num do
-                            counter = counter + 1
-                            if counter > #loot then break end
-                            local stack = loot[counter]
-                            if stack.valid_for_read then
-                                pod_inventory.transfer_from_stack(stack)
-                            end
-                            if j == 10 then break end
-                        end
-                        cargo_pod.cargo_pod_destination = {type = defines.cargo_destination.station, station = enemy.hub}
-                        cargo_pod.force_finish_ascending()
+        local ratio = loot_count / total_free_space
+        local planet = nil
+        if ratio > 1 then
+            ratio = 1
+            planet = game.planets[event.entity.surface.platform.space_location.name]
+        end
+        for _, destination in pairs(destinations) do
+            local num_to_transfer = math.ceil(destination.space * ratio)
+            local pods = math.ceil(num_to_transfer / 10)
+            for i = 1, pods do
+                local cargo_pod = destination.platform.hub.surface.create_entity{
+                    name = "cargo-pod",
+                    position = {0, 0},
+                    force = "neutral",
+                }
+                local pod_inventory = cargo_pod.get_inventory(defines.inventory.cargo_unit)
+                for j = 1, 10 do
+                    local stack = loot[num_to_transfer]
+                    if stack.valid_for_read then
+                        pod_inventory.transfer_from_stack(stack)
                     end
+                    num_to_transfer = num_to_transfer - 1
+                    if num_to_transfer == 0 then break end
                 end
+                cargo_pod.cargo_pod_destination = {type = defines.cargo_destination.station, station = destination.platform.hub}
+                cargo_pod.force_finish_ascending()
             end
         end
-        if game.planets[event.entity.surface.platform.space_location.name] then
-            while loot.is_empty() == false do
+        if planet ~= nil then
+            if planet.surface then
+                while loot.is_empty() == false do
                 local cargo_pod = game.planets[event.entity.surface.platform.space_location.name].surface.create_entity{
                     name = "cargo-pod",
                     position = {0, 0},
@@ -801,11 +795,10 @@ script.on_event(defines.events.on_entity_died, function(event)
                     else
                         cargo_pod.cargo_pod_destination = {type = defines.cargo_destination.surface, surface = game.planets[event.entity.surface.platform.space_location.name].surface, position = position, transform_launch_products = false}
                         cargo_pod.force_finish_ascending()
-                        --game.print(i)
                     end
                 end
             end
-        end            
+        end
 
         --UNLOCK THE LEGENDARY ASTEROID CHUNK RECIPE WHEN END IS DEFEATED
         if storage.PVE == true then
@@ -815,6 +808,7 @@ script.on_event(defines.events.on_entity_died, function(event)
             end
         end
     end
+end
 end)
 
 --REPLACE TURRETS WITH PVP VERSIONS WHEN THEY ARE BUILT ON A PLATFORM THAT IS ATTACKING ANOTHER PLATFORM
