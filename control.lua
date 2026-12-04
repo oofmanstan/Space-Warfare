@@ -638,7 +638,11 @@ script.on_event(defines.events.on_space_platform_changed_state, function(event)
     --IF ANOTHER SHIP IS ARRIVING, START BLASTING
     local enemies = get_enemies(event.platform.space_location, event.platform.force)
     for _, enemy in pairs(enemies) do
-        if enemy.valid then target_enemies(enemy.surface.find_entities_filtered{name = "fire-control-system", type = "constant-combinator"}[1]) end
+        if enemy.valid then
+            if enemy.surface then
+                target_enemies(enemy.surface.find_entities_filtered{name = "fire-control-system", type = "constant-combinator"}[1])
+            end
+        end
     end
 end)
 

@@ -1,4 +1,9 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.5.9
+Date: 03. 12. 2026
+  Bugfixes:
+    - Fixed a crash when a space platform has not been built yet encounters an enemy space platform.
+---------------------------------------------------------------------------------------------------
 Version: 0.5.8
 Date: 03. 12. 2026
   Bugfixes:
