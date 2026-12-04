@@ -1,6 +1,6 @@
 local pvp_turrets = {}
 for _, turret in pairs(data.raw["ammo-turret"]) do
-    if turret.attack_parameters.ammo_category == "bullet" then
+    if turret.attack_parameters.ammo_category == "bullet" and data.raw["item"][turret.name] then
         local new_turret = table.deepcopy(data.raw["ammo-turret"][turret.name])
         new_turret.name = "pvp-" .. turret.name
         new_turret.localised_name = turret.localised_name
