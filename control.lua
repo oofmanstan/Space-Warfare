@@ -736,6 +736,7 @@ script.on_event(defines.events.on_entity_died, function(event)
     --MAKE SPACE PLATFORM HUBS DROP LOOT TO THE ENEMIES AND PLANET
     if event.entity.name == "space-platform-hub" then
         local loot = event.entity.get_inventory(defines.inventory.hub_main)
+        loot.sort_and_merge()
         local loot_count = #loot - loot.count_empty_stacks(true)
         local enemies = get_enemies(event.entity.surface.platform.space_location, event.entity.force)
         local destinations = {}

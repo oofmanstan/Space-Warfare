@@ -1,4 +1,9 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.5.8
+Date: 03. 12. 2026
+  Bugfixes:
+    - Fixed a bug related to inventory sorting that sometimes caused enemy loot to not drop.
+---------------------------------------------------------------------------------------------------
 Version: 0.5.7
 Date: 03. 12. 2026
   Bugfixes:
