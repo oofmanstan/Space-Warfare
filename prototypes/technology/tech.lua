@@ -201,8 +201,8 @@ data:extend(
             type = "technology",
             icons = {
                 {
-                    icon = "__base__/graphics/technology/radar.png",
-                    icon_size = 256,
+                    icon = "__Space-Warfare__/graphics/entity/sensing_radar/radar-tech-icon.png",
+                    icon_size = 405,
                 }
             },
             effects =

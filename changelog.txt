@@ -1,4 +1,16 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.5.11
+Date: 05. 12. 2026
+  Bugfixes:
+    - Fixed a crash that occured when Space Warfare was added to a save that did not previously have it.
+    - Final graphics for the remote sensing telescope.
+    - New technology icon for the remote sensing telescope.
+---------------------------------------------------------------------------------------------------
+Version: 0.5.10
+Date: 04. 12. 2026
+  Bugfixes:
+    - Fixed for a bug involving the name of the NPC force.
+---------------------------------------------------------------------------------------------------
 Version: 0.5.9
 Date: 03. 12. 2026
   Bugfixes:

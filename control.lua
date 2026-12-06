@@ -449,7 +449,7 @@ local function get_free_space()
     local free = {}
     local counter = 1
     for key, location in pairs(prototypes.space_location) do
-        if #get_enemies(location, game.forces["NPC"]) == 0 then
+        if #get_enemies(location, storage.PVE_enemy_force) == 0 then
             local num = 0
             --game.print(location.name)
             --game.print(location.asteroid_spawn_definitions[1].asteroid)
@@ -928,6 +928,12 @@ script.on_event(defines.events.on_script_trigger_effect, function(event)
 end)
 
 local function initialize_storage()
+    --INITIALIZE COMBAT INTERFACE FOR ALL PLAYTERS THAT DON'T HAVE IT
+    for _, player in pairs(game.players) do
+        if not player.gui.relative.frame then
+            build_combat_interface(player)
+        end
+    end
     --STORAGE FOR SPACE WARFARE STUFF
     if not storage.platform_dummies then storage.platform_dummies = {source_surface = nil, target_surface = nil, target_surface_ID = nil, target_width = nil} end
     if not storage.space_mines then storage.space_mines = {amount = nil} end
@@ -941,8 +947,12 @@ local function initialize_storage()
     if settings.startup["Space-Warfare-PVE"].value == true then
         storage.PVE = settings.startup["Space-Warfare-PVE"].value
         if not storage.PVE_enemy_force then
-            storage.PVE_enemy_force = game.create_force("NPC")
-            storage.PVE_enemy_force.unlock_space_location("nauvis")--DOESNT ACTUALLY WORK AAAAAAA
+            if game.forces["Space-Warfare-NPC"] then
+                storage.PVE_enemy_force = game.forces["Space-Warfare-NPC"]
+            else
+                storage.PVE_enemy_force = game.create_force("Space-Warfare-NPC")
+            end
+            storage.PVE_enemy_force.unlock_space_location("nauvis")
             storage.PVE_enemy_force.research_all_technologies()
             storage.PVE_enemy_force.technologies["promethium-quality-enhancement"].enabled = true
             storage.PVE_enemy_force.script_trigger_research("promethium-quality-enhancement")
