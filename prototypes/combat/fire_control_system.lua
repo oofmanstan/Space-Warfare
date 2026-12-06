@@ -9,7 +9,7 @@ data:extend({
         weight = 1000000,
         order = "a[items]-b[fire-control-system]",
         place_result = "fire-control-system",
-        stack_size = 50
+        stack_size = 1
     },
     {
         type = "recipe",
