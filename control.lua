@@ -879,6 +879,7 @@ end)
 script.on_event(defines.events.on_cargo_pod_finished_ascending, function(event)
     local is_SKI = false
     local pod_inventory = event.cargo_pod.get_inventory(defines.inventory.cargo_unit).get_contents()
+    if not pod_inventory[1] then return end
     local name = pod_inventory[1].name
     if name == "ship-killer-impactor" then is_SKI = true end
     if event.launched_by_rocket == true and is_SKI == true then
