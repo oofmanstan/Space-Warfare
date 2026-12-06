@@ -9,7 +9,8 @@ data:extend({
         weight = 1000000,
         order = "a[items]-b[fire-control-system]",
         place_result = "fire-control-system",
-        stack_size = 1
+        stack_size = 1,
+        surface_conditions = {{property = "gravity", max = 0}}
     },
     {
         type = "recipe",
