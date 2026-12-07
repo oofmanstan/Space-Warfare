@@ -232,6 +232,7 @@ local function replace_turret(old_turret, new_turret_name, push_or_pull_filters)
         quality = quality,
         raise_built = true,
         ignore_unprioritised = true,
+        create_build_effect_smoke = false,
     }
     if new_turret then
         new_turret.health = health
@@ -1042,9 +1043,11 @@ script.on_event(defines.events.on_sector_scanned, function(event)
                 for _, platform in pairs(force.platforms) do
                     --game.print("platform" .. platform.space_location.name)
                     --game.print("planet" .. event.radar.surface.name)
-                    if platform.valid and platform.space_location.name == event.radar.surface.name then
-                        force.add_custom_alert(event.radar, { type = "space-location", name = platform.space_location.name}, {"space-warfare-gui.enemy_detected_radar"}, true)
-                        force.play_sound({path = "orbital-incursion"})
+                    if platform.space_location then
+                        if platform.valid and platform.space_location.name == event.radar.surface.name then
+                            force.add_custom_alert(event.radar, { type = "space-location", name = platform.space_location.name}, {"space-warfare-gui.enemy_detected_radar"}, true)
+                            force.play_sound({path = "orbital-incursion"})
+                        end
                     end
                 end
             end
