@@ -1,8 +1,12 @@
 ---------------------------------------------------------------------------------------------------
 Version: 0.5.13
 Date: 06. 12. 2026
+  Bugfixes:
+    - Fixed a crash related to the low orbit scanner.
+    - Fixed a visual bug causing smoke to appear around turrets when a space platform enters combat.
   Minor Features:
     - Reduced the stack size of the Fire control system to 1.
+    - Changed the Fire control system to only be placeable in space.
 ---------------------------------------------------------------------------------------------------
 Version: 0.5.12
 Date: 06. 12. 2026
