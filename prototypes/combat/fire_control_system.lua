@@ -10,7 +10,6 @@ data:extend({
         order = "a[items]-b[fire-control-system]",
         place_result = "fire-control-system",
         stack_size = 1,
-        surface_conditions = {{property = "gravity", max = 0}}
     },
     {
         type = "recipe",
@@ -50,6 +49,7 @@ fire_control_system.minable = { mining_time = 0.5, result = "fire-control-system
 fire_control_system.fast_replaceable_group = "fire-control-system"
 fire_control_system.max_health = 1000
 fire_control_system.corpse = "medium-remnants"
+fire_control_system.surface_conditions = {{property = "gravity", max = 0}}
 local layers = {
     layers = {
         {

@@ -774,8 +774,12 @@ script.on_event(defines.events.on_entity_died, function(event)
                     num_to_transfer = num_to_transfer - 1
                     if num_to_transfer == 0 then break end
                 end
-                cargo_pod.cargo_pod_destination = {type = defines.cargo_destination.station, station = destination.platform.hub}
-                cargo_pod.force_finish_ascending()
+                if pod_inventory.is_empty() == true then
+                    cargo_pod.destroy()
+                else
+                    cargo_pod.cargo_pod_destination = {type = defines.cargo_destination.station, station = destination.platform.hub}
+                    cargo_pod.force_finish_ascending()
+                end
             end
         end
         if planet ~= nil then
