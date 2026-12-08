@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.5.14
+Date: 07. 12. 2026
+  Bugfixes:
+    - Fixed a crash when Space Warfare is added to a save containing space platforms.
+    - Fixed an incompatability with any planet mods that use multiple icons instead of a single icon for the planet.
+---------------------------------------------------------------------------------------------------
 Version: 0.5.13
 Date: 06. 12. 2026
   Bugfixes:

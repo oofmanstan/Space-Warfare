@@ -949,6 +949,17 @@ local function initialize_storage()
     if not storage.turret_ignore then storage.turret_ignore = {ignore = nil} end
     if not storage.radar_timer then storage.radar_timer = {ticks_remaining = 0} end
     if not storage.platform_resume_trip then storage.platform_resume_trip = {resume_when_no_blockade = false} end
+    --INITIALIZE STORAGE FOR ALL PLATFORMS THAT DON'T HAVE IT
+    for _, force in pairs(game.forces) do
+        if force.platforms then
+            for _, platform in pairs(force.platforms) do
+                if not storage.platform_dimensions[platform.index] then storage.platform_dimensions[platform.index] = {left = -4, right = 4, top = -4, bottom = 4} end
+                if not storage.spore_timer[platform.index] then storage.spore_timer[platform.index] = {ticks_remaining = 600} end
+                if not storage.radar_timer[platform.index] then storage.radar_timer[platform.index] = {ticks_remaining = 0} end
+                if not storage.platform_resume_trip[platform.index] then storage.platform_resume_trip[platform.index] = {resume_when_no_blockade = false} end
+            end
+        end
+    end
     --STORAGE FOR PVE SHIP SPAWNING STUFF
     if settings.startup["Space-Warfare-PVE"].value == true then
         storage.PVE = settings.startup["Space-Warfare-PVE"].value
