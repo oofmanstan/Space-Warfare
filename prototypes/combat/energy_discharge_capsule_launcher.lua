@@ -10,7 +10,49 @@ energy_discharge_capsule_launcher.energy_source = {
     drain = "0.5kW",
     usage_priority = "primary-input"
 }
-energy_discharge_capsule_launcher.energy_per_shot = "0kJ"
+--GRAPHICS STUFF
+energy_discharge_capsule_launcher.graphics_set = {
+    base_visualisation = {
+        animation = {
+            north = {
+                filenames = {"__Space-Warfare__/graphics/entity/energy_discharge_capsule_launcher/edcl_output.png"},
+                width = 170,
+                height = 170,
+                lines_per_file = 1,
+                --scale = 0.66,
+            }
+        }
+    }
+}
+energy_discharge_capsule_launcher.folded_animation = {
+    north = {
+        filenames = {"__Space-Warfare__/graphics/entity/energy_discharge_capsule_launcher/placeholder.png"},
+        width = 1,
+        height = 1,
+        lines_per_file = 1,
+        scale = 1,
+    }
+}
+energy_discharge_capsule_launcher.preparing_animation = nil
+energy_discharge_capsule_launcher.prepared_animation = nil
+energy_discharge_capsule_launcher.prepared_alternative_animation = nil
+energy_discharge_capsule_launcher.starting_attack_animation = nil
+energy_discharge_capsule_launcher.attacking_animation = nil
+energy_discharge_capsule_launcher.energy_glow_animation = nil
+energy_discharge_capsule_launcher.resource_indicator_animation = nil
+energy_discharge_capsule_launcher.ending_attack_animation = nil
+energy_discharge_capsule_launcher.folding_animation = nil
+energy_discharge_capsule_launcher.integration = nil
+energy_discharge_capsule_launcher.special_effect = nil
+
+energy_discharge_capsule_launcher.energy_source = {
+    type = "electric",
+    buffer_capacity = "1MJ",
+    input_flow_limit = "1.2MW",
+    drain = "50kW",
+    usage_priority = "secondary-input"
+}
+energy_discharge_capsule_launcher.energy_per_shot =  "1MJ"
 energy_discharge_capsule_launcher.inventory_size = 1
 energy_discharge_capsule_launcher.automated_ammo_count = 20
 energy_discharge_capsule_launcher.prepare_with_no_ammo = true
@@ -31,25 +73,11 @@ energy_discharge_capsule_launcher.attack_parameters = {
         }
     }
 }
+data:extend{energy_discharge_capsule_launcher}
 
 --PVP ENERGY DISCHARGE CAPSULE LAUNCHER
-local pvp_energy_discharge_capsule_launcher = table.deepcopy(data.raw["electric-turret"]["tesla-turret"])
+local pvp_energy_discharge_capsule_launcher = table.deepcopy(energy_discharge_capsule_launcher)
 pvp_energy_discharge_capsule_launcher.name = "pvp-energy-discharge-capsule-launcher"
-pvp_energy_discharge_capsule_launcher.type = "ammo-turret"
-pvp_energy_discharge_capsule_launcher.hidden = true
-pvp_energy_discharge_capsule_launcher.subgroup = "turret"
-pvp_energy_discharge_capsule_launcher.surface_conditions = {{property = "gravity", max = 0}}
-pvp_energy_discharge_capsule_launcher.energy_source = {
-    type = "electric",
-    buffer_capacity = "1MJ",
-    input_flow_limit = "1MW",
-    drain = "0.5kW",
-    usage_priority = "primary-input"
-}
-pvp_energy_discharge_capsule_launcher.energy_per_shot = "0kJ"
-pvp_energy_discharge_capsule_launcher.inventory_size = 1
-pvp_energy_discharge_capsule_launcher.automated_ammo_count = 20
-pvp_energy_discharge_capsule_launcher.prepare_with_no_ammo = true
 pvp_energy_discharge_capsule_launcher.placeable_by = {item = "energy-discharge-capsule-launcher", count = 1}
 pvp_energy_discharge_capsule_launcher.attack_parameters = {
     type = "projectile",
@@ -68,7 +96,6 @@ pvp_energy_discharge_capsule_launcher.attack_parameters = {
     }
 }
 
-data:extend{energy_discharge_capsule_launcher}
 data:extend{pvp_energy_discharge_capsule_launcher}
 
 data:extend({
@@ -199,10 +226,10 @@ data:extend({
         subgroup = "turret",
         ingredients = {
             {type = "fluid",name = "electrolyte", amount = 500},
-            {type = "item", name = "processing-unit", amount = 10},
-            {type = "item", name = "supercapacitor", amount = 10},
-            {type = "item", name = "superconductor", amount = 50},
-            {type = "item", name = "teslagun", amount = 1},
+            {type = "item", name = "processing-unit", amount = 15},
+            {type = "item", name = "supercapacitor", amount = 20},
+            {type = "item", name = "superconductor", amount = 25},
+            {type = "item", name = "accumulator", amount = 4},
         },
         results = {{type="item", name="energy-discharge-capsule-launcher", amount = 1}},
     }
