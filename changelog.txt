@@ -1,4 +1,9 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.5.15
+Date: 09. 12. 2026
+  Bugfixes:
+    - Fixed an issue with the looting system causing the loot to not be divided between multiple enemy ships correctly.
+---------------------------------------------------------------------------------------------------
 Version: 0.5.14
 Date: 07. 12. 2026
   Bugfixes:

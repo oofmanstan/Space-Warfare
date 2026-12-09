@@ -768,12 +768,13 @@ script.on_event(defines.events.on_entity_died, function(event)
                 }
                 local pod_inventory = cargo_pod.get_inventory(defines.inventory.cargo_unit)
                 for j = 1, 10 do
-                    local stack = loot[num_to_transfer]
+                    local stack = loot[loot_count]
                     if stack.valid_for_read then
                         pod_inventory.transfer_from_stack(stack)
                     end
+                    loot_count = loot_count - 1
                     num_to_transfer = num_to_transfer - 1
-                    if num_to_transfer == 0 then break end
+                    if num_to_transfer == 0 or loot_count == 0 then break end
                 end
                 if pod_inventory.is_empty() == true then
                     cargo_pod.destroy()
