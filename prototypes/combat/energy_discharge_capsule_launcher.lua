@@ -3,41 +3,209 @@ local energy_discharge_capsule_launcher = table.deepcopy(data.raw["electric-turr
 energy_discharge_capsule_launcher.name = "energy-discharge-capsule-launcher"
 energy_discharge_capsule_launcher.type = "ammo-turret"
 energy_discharge_capsule_launcher.subgroup = "turret"
-energy_discharge_capsule_launcher.energy_source = {
-    type = "electric",
-    buffer_capacity = "1MJ",
-    input_flow_limit = "1MW",
-    drain = "0.5kW",
-    usage_priority = "primary-input"
-}
 --GRAPHICS STUFF
+
+function turret_extension(inputs)
+return
+{
+    filename = "__Space-Warfare__/graphics/entity/energy_discharge_capsule_launcher/raising_png_sheet_smol.png",
+    priority = "medium",
+    width = 273,
+    height = 273,
+    direction_count = 4,
+    frame_count = inputs.frame_count or 15,
+    line_length = inputs.line_length or 0,
+    run_mode = inputs.run_mode or "forward",
+    shift = {0, -1},
+    scale = 0.622710623,
+}
+end
+
+function turret_extension_mask(inputs)
+return
+{
+    filename = "__Space-Warfare__/graphics/entity/energy_discharge_capsule_launcher/raising_mask_sheet_smol.png",
+    priority = "medium",
+    width = 273,
+    height = 273,
+    direction_count = 4,
+    frame_count = inputs.frame_count or 15,
+    line_length = inputs.line_length or 0,
+    run_mode = inputs.run_mode or "forward",
+    shift = {0, -1},
+    apply_runtime_tint = true,
+    scale = 0.622710623,
+}
+end
+--[[
+function turret_extension_shadow(inputs)
+return
+{
+    filename = "__Space-Warfare__/graphics/entity/energy_discharge_capsule_launcher/raising_shadow_sheet_smol.png",
+    width = 250,
+    height = 124,
+    direction_count = 4,
+    frame_count = inputs.frame_count or 5,
+    line_length = inputs.line_length or 0,
+    run_mode = inputs.run_mode or "forward",
+    shift = util.by_pixel(19, 2.5),
+    draw_as_shadow = true,
+    scale = 0.5
+}
+end
+]]
+
+function turret_attack(inputs)
+return
+{
+    layers =
+    {
+        {
+            width = 132,
+            height = 130,
+            frame_count = inputs.frame_count or 2,
+            direction_count = 64,
+            shift = util.by_pixel(0, -27.5),
+            stripes =
+            {
+                {
+                    filename = "__base__/graphics/entity/gun-turret/gun-turret-shooting-1.png",
+                    width_in_frames = inputs.frame_count or 2,
+                    height_in_frames = 16
+                },
+                {
+                    filename = "__base__/graphics/entity/gun-turret/gun-turret-shooting-2.png",
+                    width_in_frames = inputs.frame_count or 2,
+                    height_in_frames = 16
+                },
+                {
+                    filename = "__base__/graphics/entity/gun-turret/gun-turret-shooting-3.png",
+                    width_in_frames = inputs.frame_count or 2,
+                    height_in_frames = 16
+                },
+                {
+                    filename = "__base__/graphics/entity/gun-turret/gun-turret-shooting-4.png",
+                    width_in_frames = inputs.frame_count or 2,
+                    height_in_frames = 16
+                }
+            },
+            scale = 0.5
+        },
+        {
+            flags = {"mask"},
+            line_length = inputs.frame_count or 2,
+            width = 58,
+            height = 54,
+            frame_count = inputs.frame_count or 2,
+            direction_count = 64,
+            shift = util.by_pixel(0, -32.5),
+            apply_runtime_tint = true,
+            stripes =
+            {
+                {
+                    filename = "__base__/graphics/entity/gun-turret/gun-turret-shooting-mask-1.png",
+                    width_in_frames = inputs.frame_count or 2,
+                    height_in_frames = 16
+                },
+                {
+                    filename = "__base__/graphics/entity/gun-turret/gun-turret-shooting-mask-2.png",
+                    width_in_frames = inputs.frame_count or 2,
+                    height_in_frames = 16
+                },
+                {
+                    filename = "__base__/graphics/entity/gun-turret/gun-turret-shooting-mask-3.png",
+                    width_in_frames = inputs.frame_count or 2,
+                    height_in_frames = 16
+                },
+                {
+                    filename = "__base__/graphics/entity/gun-turret/gun-turret-shooting-mask-4.png",
+                    width_in_frames = inputs.frame_count or 2,
+                    height_in_frames = 16
+                }
+            },
+            scale = 0.5
+        },
+        {
+            width = 250,
+            height = 124,
+            frame_count = inputs.frame_count or 2,
+            direction_count = 64,
+            shift = util.by_pixel(22, 2.5),
+            draw_as_shadow = true,
+            stripes =
+            {
+                {
+                    filename = "__base__/graphics/entity/gun-turret/gun-turret-shooting-shadow-1.png",
+                    width_in_frames = inputs.frame_count or 2,
+                    height_in_frames = 16
+                },
+                {
+                    filename = "__base__/graphics/entity/gun-turret/gun-turret-shooting-shadow-2.png",
+                    width_in_frames = inputs.frame_count or 2,
+                    height_in_frames = 16
+                },
+                {
+                    filename = "__base__/graphics/entity/gun-turret/gun-turret-shooting-shadow-3.png",
+                    width_in_frames = inputs.frame_count or 2,
+                    height_in_frames = 16
+                },
+                {
+                    filename = "__base__/graphics/entity/gun-turret/gun-turret-shooting-shadow-4.png",
+                    width_in_frames = inputs.frame_count or 2,
+                    height_in_frames = 16
+                }
+            },
+            scale = 0.5
+        }
+    }
+    }
+end
+
 energy_discharge_capsule_launcher.graphics_set = {
     base_visualisation = {
         animation = {
             north = {
-                filenames = {"__Space-Warfare__/graphics/entity/energy_discharge_capsule_launcher/edcl_output.png"},
-                width = 170,
-                height = 170,
-                lines_per_file = 1,
-                --scale = 0.66,
+                filename = "__Space-Warfare__/graphics/entity/energy_discharge_capsule_launcher/placeholder.png",
+                width = 1,
+                height = 1,
+                frame_count = 1,
+                direction_count = 1,
+                scale = 1,
             }
         }
     }
 }
-energy_discharge_capsule_launcher.folded_animation = {
-    north = {
-        filenames = {"__Space-Warfare__/graphics/entity/energy_discharge_capsule_launcher/placeholder.png"},
-        width = 1,
-        height = 1,
-        lines_per_file = 1,
-        scale = 1,
+energy_discharge_capsule_launcher.folded_animation =
+{
+    layers =
+    {
+        turret_extension{frame_count=1, line_length = 1},
+        turret_extension_mask{frame_count=1, line_length = 1},
+        --turret_extension_shadow{frame_count=1, line_length = 1}
     }
 }
-energy_discharge_capsule_launcher.preparing_animation = nil
+energy_discharge_capsule_launcher.preparing_animation =
+{
+    layers =
+    {
+        turret_extension{},
+        turret_extension_mask{},
+        --turret_extension_shadow{}
+    }
+}
+energy_discharge_capsule_launcher.folding_animation =
+{
+    layers =
+    {
+        turret_extension{run_mode = "backward"},
+        turret_extension_mask{run_mode = "backward"},
+        --turret_extension_shadow{run_mode = "backward"}
+    }
+}
 energy_discharge_capsule_launcher.prepared_animation = nil
 energy_discharge_capsule_launcher.prepared_alternative_animation = nil
 energy_discharge_capsule_launcher.starting_attack_animation = nil
-energy_discharge_capsule_launcher.attacking_animation = nil
+energy_discharge_capsule_launcher.attacking_animation = turret_attack{}
 energy_discharge_capsule_launcher.energy_glow_animation = nil
 energy_discharge_capsule_launcher.resource_indicator_animation = nil
 energy_discharge_capsule_launcher.ending_attack_animation = nil
