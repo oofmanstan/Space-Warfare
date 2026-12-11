@@ -91,7 +91,7 @@ local function ship_view_cam(platform, element)
     camera_box.style.minimal_height = element.tags.height
     local camera
     --TODO: FIX THE MINIMAP FORCE
-    if zoom < .1 then
+    if zoom < .025 then
         zoom = zoom * 64
         camera = camera_box.add{type = "minimap", force = force, position = position, zoom = zoom, style = "my_minimap_style", surface_index = platform.surface.index}
     else
@@ -768,13 +768,13 @@ script.on_event(defines.events.on_entity_died, function(event)
                 }
                 local pod_inventory = cargo_pod.get_inventory(defines.inventory.cargo_unit)
                 for j = 1, 10 do
+                    if num_to_transfer == 0 or loot_count == 0 then break end
                     local stack = loot[loot_count]
                     if stack.valid_for_read then
                         pod_inventory.transfer_from_stack(stack)
                     end
                     loot_count = loot_count - 1
                     num_to_transfer = num_to_transfer - 1
-                    if num_to_transfer == 0 or loot_count == 0 then break end
                 end
                 if pod_inventory.is_empty() == true then
                     cargo_pod.destroy()

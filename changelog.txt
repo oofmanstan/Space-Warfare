@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.5.16
+Date: 09. 12. 2026
+  Bugfixes:
+    - Fixed an inventory indexing error related to the looting system.
+  Minor Features:
+    - Changed the enemy ship camera in the combat gui to zoom further out before transitioning to a minimap.
+---------------------------------------------------------------------------------------------------
 Version: 0.5.15
 Date: 09. 12. 2026
   Bugfixes:
