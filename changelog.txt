@@ -1,6 +1,6 @@
 ---------------------------------------------------------------------------------------------------
 Version: 0.5.17
-Date: 11. 12. 2026
+Date: 12. 12. 2026
   Bugfixes:
     - Fixed an issue causing projectiles to collide in pvp combat.
     - Modified the spawn position of projectiles to prevent enemy projectiles from forming straight lines.
