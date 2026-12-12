@@ -841,6 +841,7 @@ script.on_event(defines.events.on_entity_damaged, function(event)
         local min_x = storage.platform_dimensions[storage.platform_dummies[shooter_platform.index].target_surface.index].left
         local max_x = storage.platform_dimensions[storage.platform_dummies[shooter_platform.index].target_surface.index].right
         local spawnx = math.random(min_x -5, max_x + 5) + (math.random(-100, 100) / 100)
+        local spawny = math.random(-50, 0) - 300
         if turret.prototype.attack_parameters.ammo_categories[1] == "bullet" and turret.valid then
             turret.surface.create_entity{
                 name = "fake_bullet",
@@ -854,9 +855,9 @@ script.on_event(defines.events.on_entity_damaged, function(event)
             }
             target_platform.create_entity{
                 name = "real_bullet",
-                position = {spawnx,-300},
+                position = {spawnx,spawny},
                 force = turret.force,
-                target = {spawnx,-299},
+                target = {spawnx,spawny + 1},
                 base_damage_modifiers = {damage_modifier = 1, damage_addition = event.original_damage_amount, radius_modifier = 1},
                 snap_to_grid = false,
                 speed = 3,
@@ -865,7 +866,7 @@ script.on_event(defines.events.on_entity_damaged, function(event)
         elseif turret.prototype.attack_parameters.ammo_categories[1] == "discharge-capsule" and turret.valid then
             target_platform.create_entity{
                 name = "attack-discharge-capsule",
-                position = {spawnx,-300},
+                position = {spawnx,spawny},
                 force = turret.force,
                 target = {spawnx,300},
                 base_damage_modifiers = {damage_modifier = 1, damage_addition = event.original_damage_amount, radius_modifier = 1},

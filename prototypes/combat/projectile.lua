@@ -1,5 +1,15 @@
 local sounds = require("__base__.prototypes.entity.sounds")
 
+local standard_hit_collision_mask = {
+layers = {
+    object = true,
+    player = true,
+    trigger_target = true,
+    train = true,
+    space_enemy = true,
+},
+not_colliding_with_itself = true
+}
 data:extend(
     {
     {
@@ -9,13 +19,7 @@ data:extend(
         hidden = true,
         collision_box = {{-0.1, -0.25}, {0.1, 0.25}},
         collision_mask = {layers={}, not_colliding_with_itself=true},
-        hit_collision_mask = {
-        layers = {
-            object = true,
-            player = true,
-            trigger_target = true,
-            train = true
-        }},
+        hit_collision_mask = standard_hit_collision_mask,
         acceleration = 0,
         hit_at_collision_position = true,
         force_condition = "not-same",
@@ -66,10 +70,12 @@ data:extend({
         direction_only = true,
         hidden = true,
         collision_box = {{-0.1, -0.25}, {0.1, 0.25}},
-        collision_mask = {layers={object=true,}, not_colliding_with_itself=true},
+        collision_mask = standard_hit_collision_mask,
         protected_from_tile_building = false,
         acceleration = 0,
+        hit_collision_mask = standard_hit_collision_mask,
         hit_at_collision_position = true,
+        force_condition = "not-same",
         action =
         {
             type = "direct",
@@ -412,20 +418,8 @@ data:extend({
     flags = {"not-on-map"},
     hidden = true,
     collision_box = {{-0.1, -0.25}, {0.1, 0.25}},
-    collision_mask = {
-      layers = {
-        object = true
-      },
-      not_colliding_with_itself=true
-    },
-    hit_collision_mask = {
-    layers = {
-        object = true,
-        player = true,
-        trigger_target = true,
-        train = true,
-        space_enemy = true
-    }},
+    collision_mask = standard_hit_collision_mask,
+    hit_collision_mask = standard_hit_collision_mask,
     hit_at_collision_position = true,
     force_condition = "not-same",
     action =
@@ -480,14 +474,8 @@ data:extend({
     flags = {"not-on-map"},
     hidden = true,
     collision_box = {{-0.1, -0.25}, {0.1, 0.25}},
-    collision_mask = {layers={object=true}, not_colliding_with_itself=true},
-    hit_collision_mask = {
-    layers = {
-        object = true,
-        player = true,
-        trigger_target = true,
-        train = true
-    }},
+    collision_mask = standard_hit_collision_mask,
+    hit_collision_mask = standard_hit_collision_mask,
     force_condition = "not-same",
     hit_at_collision_position = true,
     action =
