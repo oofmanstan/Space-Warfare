@@ -351,7 +351,7 @@ data:extend({
     {
         type = "item",
         name = "energy-discharge-capsule-launcher",
-        icon = "__space-age__/graphics/icons/tesla-turret.png",
+        icon = "__Space-Warfare__/graphics/icons/turret_icon.png",
         icon_size = 64,
         stack_size = 20,
         weight = 200000,
@@ -391,7 +391,7 @@ data:extend({
         name = "energy-discharge-capsule-launcher",
         enabled = false,
         energy_required = 10,
-        icon = "__space-age__/graphics/icons/tesla-turret.png",
+        icon = "__Space-Warfare__/graphics/icons/turret_icon.png",
         icon_size = 64,
         categories = {"electromagnetics", "crafting-with-fluid"},
         allow_productivity = true,

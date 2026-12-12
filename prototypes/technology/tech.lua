@@ -120,7 +120,7 @@ data:extend(
         {
             name = "energy-discharge-capsule-launcher",
             type = "technology",
-            icon = "__Space-Warfare__/graphics/icons/tech/turret_icon.png",
+            icon = "__Space-Warfare__/graphics/icons/tech/turret_tech.png",
             icon_size = 256,
             effects =
             {

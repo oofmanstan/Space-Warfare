@@ -9,7 +9,16 @@ for _, turret in pairs(data.raw["ammo-turret"]) do
         new_turret.placeable_by = {item = turret.name, count = 1}
         table.insert(pvp_turrets, new_turret)
     elseif turret.attack_parameters.ammo_category ~= "discharge-capsule" then
-        turret.ignore_target_mask = { "pvp-target-dummy" }
+        turret.ignore_target_mask = turret.ignore_target_mask or {}
+        table.insert(turret.ignore_target_mask, "pvp-target-dummy")
     end
+end
+for _, turret in pairs(data.raw["electric-turret"]) do
+    turret.ignore_target_mask = turret.ignore_target_mask or {}
+    table.insert(turret.ignore_target_mask, "pvp-target-dummy")
+end
+for _, turret in pairs(data.raw["fluid-turret"]) do
+    turret.ignore_target_mask = turret.ignore_target_mask or {}
+    table.insert(turret.ignore_target_mask, "pvp-target-dummy")
 end
 data:extend(pvp_turrets)

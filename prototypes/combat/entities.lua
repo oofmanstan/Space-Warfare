@@ -2,6 +2,10 @@
 data:extend(
     {
         {
+            type = "trigger-target-type",
+            name = "pvp-target-dummy",
+        },
+        {
             name = "pvp-target-dummy",
             type = "simple-entity-with-force",
             flags = {"not-on-map"},

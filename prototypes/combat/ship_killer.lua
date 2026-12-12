@@ -4,7 +4,7 @@ local ship_killer_item = {
     weight = 1000000,
     stack_size = 1,
     subgroup = "space-related",
-    icon = "__base__/graphics/icons/cargo-pod.png",
+    icon = "__Space-Warfare__/graphics/icons/SKI_icon.png",
     send_to_orbit_mode = "manual"
 }
 

@@ -2,8 +2,12 @@
 Version: 0.5.17
 Date: 11. 12. 2026
   Bugfixes:
-    - Fixed a collision issue causing projectiles to collide in pvp combat.
+    - Fixed an issue causing projectiles to collide in pvp combat.
     - Modified the spawn position of projectiles to prevent enemy projectiles from forming straight lines.
+    - Fixed a bug that caused turrets that do not engage enemy ships to not ignore the pvp-target-dummy entity.
+  Minor Features:
+    - Added final graphics and tech icons for the energy discharge capsule launcher and S.K.I.
+    - Added final icon for the remote sensing telescope.
 ---------------------------------------------------------------------------------------------------
 Version: 0.5.16
 Date: 09. 12. 2026

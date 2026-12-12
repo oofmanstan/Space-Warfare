@@ -115,7 +115,7 @@ data:extend({
         type = "item",
         name = "sensing-radar",
         stack_size = 1,
-        icon = "__base__/graphics/icons/big-electric-pole.png", --TODO: CHANGE THIS TO A CUSTOM ICON
+        icon = "__Space-Warfare__/graphics/icons/remote-sensing-telescope-icon.png", --TODO: CHANGE THIS TO A CUSTOM ICON
         subgroup = "space-related",
         weight = 1000000,
         place_result = "sensing-radar"
@@ -123,7 +123,7 @@ data:extend({
     {
         type = "recipe",
         name = "sensing-radar",
-        icon = "__base__/graphics/icons/big-electric-pole.png", --TODO: CHANGE THIS TO A CUSTOM ICON
+        icon = "__Space-Warfare__/graphics/icons/remote-sensing-telescope-icon.png", --TODO: CHANGE THIS TO A CUSTOM ICON
         energy_required = 20,
         enabled = false,
         ingredients =
