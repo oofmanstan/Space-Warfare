@@ -127,16 +127,12 @@ data:extend{new_atomic_bomb_wave}
 local ship_killer = table.deepcopy(data.raw["projectile"]["atomic-rocket"])
 ship_killer.name = "ship_killer"
 ship_killer.animation = {
-    filename = "__base__/graphics/entity/cargo-pod/pod-static-detached.png",
-    width = 78,
-    height = 172,
+    filename = "__Space-Warfare__/graphics/entity/S.K.I./ski_frame_0001_smol.png",
+    width = 67,
+    height = 235,
+    scale = 0.5,
     priority = "high"
 }
---[[
-table.insert(ship_killer.action[1].action_delivery.target_effects,{
-    type = "script",
-    effect_id = "planet_flash"
-})]]
 
 ship_killer.action =
     {
