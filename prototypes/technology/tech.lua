@@ -30,7 +30,8 @@ data:extend(
         {
             name = "ship-killer-tech",
             type = "technology",
-            icon = "__base__/graphics/icons/cargo-pod.png",
+            icon = "__Space-Warfare__/graphics/icons/tech/SKI_tech.png",
+            icon_size = 256,
             effects =
             {
                 {
@@ -119,7 +120,7 @@ data:extend(
         {
             name = "energy-discharge-capsule-launcher",
             type = "technology",
-            icon = "__space-age__/graphics/technology/tesla-weapons.png",
+            icon = "__Space-Warfare__/graphics/icons/tech/turret_icon.png",
             icon_size = 256,
             effects =
             {

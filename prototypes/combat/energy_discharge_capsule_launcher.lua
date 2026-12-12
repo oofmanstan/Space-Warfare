@@ -41,23 +41,22 @@ return
     scale = 0.622710623,
 }
 end
---[[
+
 function turret_extension_shadow(inputs)
 return
 {
     filename = "__Space-Warfare__/graphics/entity/energy_discharge_capsule_launcher/raising_shadow_sheet_smol.png",
-    width = 250,
-    height = 124,
+    width = 273,
+    height = 187,
     direction_count = 4,
-    frame_count = inputs.frame_count or 5,
+    frame_count = inputs.frame_count or 15,
     line_length = inputs.line_length or 0,
     run_mode = inputs.run_mode or "forward",
-    shift = util.by_pixel(19, 2.5),
+    shift = {2.25, 0.5},
     draw_as_shadow = true,
-    scale = 0.5
+    scale = 0.909090909,
 }
 end
-]]
 
 
 function turret_retraction(inputs)
@@ -92,23 +91,23 @@ return
     scale = 0.622710623,
 }
 end
---[[
+
 function turret_retraction_shadow(inputs)
 return
 {
     filename = "__Space-Warfare__/graphics/entity/energy_discharge_capsule_launcher/folding_shadow_sheet_smol.png",
-    width = 250,
-    height = 124,
+    width = 273,
+    height = 187,
     direction_count = 4,
-    frame_count = inputs.frame_count or 5,
+    frame_count = inputs.frame_count or 15,
     line_length = inputs.line_length or 0,
     run_mode = inputs.run_mode or "forward",
-    shift = util.by_pixel(19, 2.5),
+    shift = {2.25, 0.5},
+    scale = 0.909090909,
     draw_as_shadow = true,
-    scale = 0.5
 }
 end
-]]
+
 function turret_shooting()
 return
 {
@@ -136,21 +135,21 @@ return
     scale = 0.622710623,
 }
 end
---[[
+
 function turret_shooting_shadow()
 return
 {
-    filename = "__Space-Warfare__/graphics/entity/energy_discharge_capsule_launcher/laser-turret-shooting-shadow.png",
+    filename = "__Space-Warfare__/graphics/entity/energy_discharge_capsule_launcher/shoot_rot_shadow_sheet_smol.png",
     line_length = 8,
-    width = 170,
-    height = 92,
+    width = 273,
+    height = 187,
     direction_count = 64,
     draw_as_shadow = true,
-    shift = {0, -1},
-    scale = 0.622710623,
+    shift = {2.25, 0.5},
+    scale = 0.909090909,
 }
 end
-]]
+
 energy_discharge_capsule_launcher.graphics_set = {
     base_visualisation = {
         animation = {
@@ -171,16 +170,8 @@ energy_discharge_capsule_launcher.folded_animation =
     {
         turret_extension{run_mode = "forward"},
         turret_extension_mask{run_mode = "forward"},
-        --turret_extension_shadow{run_mode = "forward"}
+        turret_extension_shadow{run_mode = "forward"}
     }
-    --[[
-    layers =
-    {
-        turret_extension{frame_count=1, line_length = 1},
-        turret_extension_mask{frame_count=1, line_length = 1},
-        --turret_extension_shadow{frame_count=1, line_length = 1}
-    }
-    ]]
 }
 energy_discharge_capsule_launcher.preparing_animation =
 {
@@ -188,7 +179,7 @@ energy_discharge_capsule_launcher.preparing_animation =
     {
         turret_extension{},
         turret_extension_mask{},
-        --turret_extension_shadow{}
+        turret_extension_shadow{}
     }
 }
 energy_discharge_capsule_launcher.folding_animation =
@@ -197,7 +188,7 @@ energy_discharge_capsule_launcher.folding_animation =
     {
         turret_retraction{},
         turret_retraction_mask{},
-        --turret_retraction_shadow{}
+        turret_retraction_shadow{}
     }
 }
 energy_discharge_capsule_launcher.prepared_animation =
@@ -205,7 +196,7 @@ energy_discharge_capsule_launcher.prepared_animation =
     layers =
     {
         turret_shooting(),
-        --turret_shooting_shadow(),
+        turret_shooting_shadow(),
         turret_shooting_mask()
     }
 }
@@ -214,7 +205,7 @@ energy_discharge_capsule_launcher.ending_attack_animation =
     layers =
     {
         turret_shooting(),
-        --turret_shooting_shadow(),
+        turret_shooting_shadow(),
         turret_shooting_mask()
     }
 }
