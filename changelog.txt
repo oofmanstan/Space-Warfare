@@ -1,8 +1,13 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.5.19
+Date: 13. 12. 2026
+  Bugfixes:
+    - Tournament mode now also removes the big asteroids from the space routes between Aquilo, Gleba, and Fulgora.
+---------------------------------------------------------------------------------------------------
 Version: 0.5.18
 Date: 13. 12. 2026
   Minor Features:
-    - Added a setting to remove the Calamity and Catastrophe asteroid fields and the large asteroids around Aquilo
+    - Added a setting to remove the Calamity and Catastrophe asteroid fields and the large asteroids around Aquilo.
 ---------------------------------------------------------------------------------------------------
 Version: 0.5.17
 Date: 12. 12. 2026

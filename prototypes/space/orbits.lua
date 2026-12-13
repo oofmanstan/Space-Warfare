@@ -26,6 +26,20 @@ local Approach =
     distance = 3
 }
 
+--HELPER FUNCTION FOR REMOVING BIG ASTEROIDS
+local function remove_big_asteroids(asteroids)
+    if settings.startup["Space-Warfare-Tournament-Mode"].value == true then
+        for _, asteroid in pairs(asteroids) do
+            if (asteroid.type == nil or asteroid.type == "entity") and asteroid.asteroid then
+                asteroid.asteroid = asteroid.asteroid:gsub("^big", "medium"):gsub("^huge", "medium")
+            end
+        end
+    end
+end
+
+remove_big_asteroids(data.raw["space-connection"]["gleba-aquilo"].asteroid_spawn_definitions)
+remove_big_asteroids(data.raw["space-connection"]["fulgora-aquilo"].asteroid_spawn_definitions)
+
 --ORBITAL LOCATIONS
 local iterations = 0
 for key, planet in pairs(data.raw["planet"]) do
@@ -57,32 +71,7 @@ for key, planet in pairs(data.raw["planet"]) do
             if orientation > 1 then
                 orientation = orientation - 1
             end
-            if settings.startup["Space-Warfare-Tournament-Mode"].value == true then
-
-                for _, asteroid in pairs(asteroids) do
-                    if (asteroid.type == nil or asteroid.type == "entity") and asteroid.asteroid then
-                        asteroid.asteroid = asteroid.asteroid:gsub("^big", "medium"):gsub("^huge", "medium")
-                    end
-                end
-                
-                --[[
-                for _, asteroid in pairs(asteroids) do
-                    if asteroid.type == "entity" then
-                        local name_size
-                        if string.sub(asteroid.asteroid, 1, 3) == "big" then
-                            name_size = 4
-                        end
-                        if string.sub(asteroid.asteroid, 1, 4) == "huge" then
-                            name_size = 5
-                        end
-                        if name_size ~= nil then
-                            local new_asteroid = "medium" .. string.sub(asteroid.asteroid, name_size)
-                            asteroid.asteroid = new_asteroid
-                        end
-                    end
-                end
-                ]]
-            end
+            remove_big_asteroids(asteroids)
             orbits[planet.name .. orbit.name] = 
             {
                 type = "space-location",
