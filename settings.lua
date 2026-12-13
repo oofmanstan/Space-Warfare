@@ -2,6 +2,12 @@
 data:extend({
     {
         type = "bool-setting",
+        name = "Space-Warfare-Tournament-Mode",
+        setting_type = "startup",
+        default_value = true
+    },
+    {
+        type = "bool-setting",
         name = "Space-Warfare-PVE",
         setting_type = "startup",
         default_value = false

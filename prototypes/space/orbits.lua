@@ -49,12 +49,39 @@ for key, planet in pairs(data.raw["planet"]) do
         else 
             planet_icon_scale = 1
         end
+        local asteroids = planet.asteroid_spawn_definitions
         for num, orbit in pairs(OrbitsList) do
             local name = planet.name .. orbit.name
             local letter = string.upper(planet.name:sub(1, 1))
             local orientation = orbit.orientation + iterations / 5 + 0.33
             if orientation > 1 then
                 orientation = orientation - 1
+            end
+            if settings.startup["Space-Warfare-Tournament-Mode"].value == true then
+
+                for _, asteroid in pairs(asteroids) do
+                    if (asteroid.type == nil or asteroid.type == "entity") and asteroid.asteroid then
+                        asteroid.asteroid = asteroid.asteroid:gsub("^big", "medium"):gsub("^huge", "medium")
+                    end
+                end
+                
+                --[[
+                for _, asteroid in pairs(asteroids) do
+                    if asteroid.type == "entity" then
+                        local name_size
+                        if string.sub(asteroid.asteroid, 1, 3) == "big" then
+                            name_size = 4
+                        end
+                        if string.sub(asteroid.asteroid, 1, 4) == "huge" then
+                            name_size = 5
+                        end
+                        if name_size ~= nil then
+                            local new_asteroid = "medium" .. string.sub(asteroid.asteroid, name_size)
+                            asteroid.asteroid = new_asteroid
+                        end
+                    end
+                end
+                ]]
             end
             orbits[planet.name .. orbit.name] = 
             {
@@ -71,7 +98,7 @@ for key, planet in pairs(data.raw["planet"]) do
                 magnitude = .25,
                 gravity_pull = 10,
                 asteroid_spawn_influence = 0.8,
-                asteroid_spawn_definitions = planet.asteroid_spawn_definitions,
+                asteroid_spawn_definitions = asteroids,
                 platform_surface_render_parameters = planet.platform_surface_render_parameters,
                 redrawn_connections_exclude = true,
                 enabled = false,
@@ -117,7 +144,7 @@ for key, planet in pairs(data.raw["planet"]) do
                 magnitude = .25,
                 gravity_pull = 10,
                 asteroid_spawn_influence = 0.8,
-                asteroid_spawn_definitions = planet.asteroid_spawn_definitions,
+                asteroid_spawn_definitions = asteroids,
                 platform_surface_render_parameters = planet.platform_surface_render_parameters,
                 enabled = false,
                 draw_orbit = false,
