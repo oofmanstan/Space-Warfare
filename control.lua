@@ -1408,16 +1408,16 @@ script.on_nth_tick(30, function(event)
     end
 end)
 
-commands.add_command("build_combat_interface", "Rebuilds the combat interface of the player.", function(command)
+commands.add_command("build_combat_interface", {"space-warfare-command.rebuild-interface"}, function(command)
     local player = game.get_player(command.player_index)
     --build_silo_force_launch_button(player)
     build_combat_interface(player)
 end)
 
-commands.add_command("build_ship", "Places down a space platform enemy in Nauvis orbit. Takes arguments: Drone, Gunship, Ambusher, Inquisitor, Enforcer, Calamity, Catastrophe, END.", function(command)
+commands.add_command("build_ship", {"space-warfare-command.build-ship-desc"}, function(command)
     if storage.PVE == true then
         if not command.parameter then
-            game.get_player(command.player_index).print("Error: Please provide a ship name and optional location.")
+            game.get_player(command.player_index).print({"space-warfare-command.invalid-ship-and-location"})
             return
         end
         local parameters = {}
@@ -1429,30 +1429,30 @@ commands.add_command("build_ship", "Places down a space platform enemy in Nauvis
         local location = parameters[2] or nil
 
         if npc_ships[ship] == nil then
-            game.get_player(command.player_index).print("Error: Please provide a valid ship name.")
+            game.get_player(command.player_index).print({"space-warfare-command.invalid-ship"})
             return
         end
 
         if location ~= nil and not prototypes.space_location[location] then
-            game.get_player(command.player_index).print("Enter a valid space location.")
+            game.get_player(command.player_index).print({"space-warfare-command.invalid-location"})
             return
         end
         pve_spawn_ship(location, ship, 1, false)
     else
-        game.get_player(command.player_index).print("Enable PVE in Mod Settings-Space Warfare to use this command.")
+        game.get_player(command.player_index).print({"space-warfare-command.enable-PVP"})
     end
 end)
 
-commands.add_command("force_end_tech", "Give the current force the final hidden tech.", function(command)
+commands.add_command("force_end_tech", {"space-warfare-command.give-final-tech"}, function(command)
     if storage.PVE == true then
         game.get_player(command.player_index).force.technologies["promethium-quality-enhancement"].enabled = true
         game.get_player(command.player_index).force.script_trigger_research("promethium-quality-enhancement")
     else
-        game.get_player(command.player_index).print("Enable PVE in Mod Settings-Space Warfare to use this command.")
+        game.get_player(command.player_index).print({"space-warfare-command.enable-PVP"})
     end
 end)
 
-commands.add_command("force_PVE_progression", "Force a progression level between 1 and 6.", function(command)
+commands.add_command("force_PVE_progression", {"space-warfare-command.force-progression"}, function(command)
     if storage.PVE == true then
         if command.parameter == "1" then
             storage.progression = 0
@@ -1473,9 +1473,12 @@ commands.add_command("force_PVE_progression", "Force a progression level between
             storage.destroyers.created = false
             progression_phase_6()
         else
-            game.get_player(command.player_index).print("Enter a valid progression level 1-6.")
+            --game.get_player(command.player_index).print("Enter a valid progression level 1-6.")
+            game.get_player(command.player_index).print({"space-warfare-command.invalid-progression"})
         end
     else
-        game.get_player(command.player_index).print("Enable PVE in Mod Settings-Space Warfare to use this command.")
+        --game.get_player(command.player_index).print("Enable PVE in Mod Settings-Space Warfare to use this command.")
+        game.get_player(command.player_index).print({"space-warfare-command.enable-PVP"})
+        
     end
 end)
