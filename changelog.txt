@@ -3,6 +3,9 @@ Version: 0.5.20
 Date: 15. 12. 2026
   Bugfixes:
     - Command feedback now uses localised strings.
+  Minor Features:
+    - Added correct factoriopedia simulation for bio space mine.
+    - Added main menu space combat simulations.
 ---------------------------------------------------------------------------------------------------
 Version: 0.5.19
 Date: 13. 12. 2026

@@ -1,7 +1,43 @@
+local make_asteroid_simulation = function(name, wait)
+  return
+  [[
+    require("__core__/lualib/story")
+    game.simulation.camera_position = {0, 0}
+
+    for x = -8, 8, 1 do
+      for y = -3, 3 do
+        game.surfaces[1].set_tiles{{position = {x, y}, name = "empty-space"}}
+      end
+    end
+
+    for x = -1, 0, 1 do
+      for y = -1, 0 do
+        game.surfaces[1].set_chunk_generated_status({x, y}, defines.chunk_generated_status.entities)
+      end
+    end
+
+    local story_table =
+    {
+      {
+        {
+          name = "start",
+          action = function() game.surfaces[1].create_entity{name="]]..name..[[", position = {0, 0}, velocity = {0, 0.011}} end
+        },
+        {
+          condition = story_elapsed_check(]]..wait..[[),
+          action = function() story_jump_to(storage.story, "start") end
+        }
+      }
+    }
+    tip_story_init(story_table)
+  ]]
+end
+
 -- BIO SPACE MINE ENTITY
 local bio_space_mine = table.deepcopy(data.raw["asteroid"]["small-carbonic-asteroid"])
 bio_space_mine.name = "bio-space-mine"
 bio_space_mine.icon = "__Space-Warfare__/graphics/icons/bio-space-mine.png"
+bio_space_mine.factoriopedia_simulation = { hide_factoriopedia_gradient = true, init = make_asteroid_simulation("bio-space-mine", "7") }
 bio_space_mine.icon_size = 64
 bio_space_mine.resistances = {}
 --bio_space_mine.max_health = 1000

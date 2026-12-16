@@ -83,3 +83,21 @@ data:extend{{
     type = "trigger-target-type",
     name = "pvp-target-dummy",
 }}
+
+--SIMULATIONS
+local space_warfare_menu_simulations = require("__Space-Warfare__/menu-simulations/menu-simulations")
+
+
+--data.raw["utility-constants"]["default"].main_menu_simulations = {}
+local main_menu_simulations = data.raw["utility-constants"]["default"].main_menu_simulations
+
+
+
+main_menu_simulations.space_warfare_light_combat = space_warfare_menu_simulations.space_warfare_light_combat
+main_menu_simulations.space_warfare_electrocution = space_warfare_menu_simulations.space_warfare_electrocution
+main_menu_simulations.space_warfare_minefield = space_warfare_menu_simulations.space_warfare_minefield
+main_menu_simulations.space_warfare_SKI = space_warfare_menu_simulations.space_warfare_SKI
+
+--data.raw["utility-constants"]["default"].main_menu_simulations = {}
+--local main_menu_simulations = data.raw["utility-constants"]["default"].main_menu_simulations
+--main_menu_simulations.current_simulation_to_test = space_warfare_menu_simulations.space_warfare_SKI
