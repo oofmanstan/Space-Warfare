@@ -125,7 +125,17 @@ data:extend({{
     enabled = false,
     energy_required = 30,
     auto_recycle = false,
-    icon = "__space-age__/graphics/icons/bioflux.png",
+    icons = {
+        {
+            icon = "__space-age__/graphics/icons/bioflux.png",
+            shift = {0,16},
+        },
+        {
+            icon = "__base__/graphics/icons/tooltips/tooltip-category-steam.png",
+            icon_size = 40,
+            shift = {0,-16},
+        }
+      },
     icon_size = 64,
     ingredients = {{type = "item", name = "bioflux", amount = 1}},
     results = {},

@@ -58,7 +58,8 @@ data:extend(
         {
             name = "bio-space-mine-tech",
             type = "technology",
-            icon = "__Space-Warfare__/graphics/icons/bio-space-mine.png",
+            icon = "__Space-Warfare__/graphics/icons/tech/egg_mine.png",
+            icon_size = 256,
             effects =
             {
                 {
