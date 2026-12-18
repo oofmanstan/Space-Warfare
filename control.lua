@@ -1,6 +1,4 @@
 
-local npc_ships = require("blueprints.npc_ships")
-
 --HELPER FUNCTION FOR GETTING ENEMY PLATFORMS THAT ARE AT THE SAME SPACE LOCATION AS THE PROVIDED PLATFORM
 local function get_enemies(space_location, friendly_force)
     local enemies = {}
@@ -16,6 +14,15 @@ local function get_enemies(space_location, friendly_force)
         end
     end
     return enemies
+end
+
+--TABLE SHUFFLER
+local function shuffle(tbl)
+    for i = #tbl, 2, -1 do
+        local j = math.random(i)
+        tbl[i], tbl[j] = tbl[j], tbl[i]
+    end
+    return tbl
 end
 
 --BLOCKADE DETECTION
@@ -274,6 +281,7 @@ local function replace_turret_add_dummy(turret)
 end
 
 local function shoot_on(shooter_platform, target_platform)
+    if target_platform.surface == nil then return end
     for _, player in pairs(shooter_platform.force.players) do
         if player.surface.platform then
             if player.surface.platform.index == shooter_platform.index then
@@ -353,14 +361,14 @@ local function shoot_off(shooter_platform, retarget)
 end
 
 --HELPER FUNCTION FOR PLACING SHIP BLUEPRINTS
-local function build_ship(platform, ship)
+local function build_ship(platform, faction, ship, variant, bind_variant_attributes)
     --KILL SPACE PLATFORM TILES THAT SPAWN AROUND THE HUB
     local tiles
     tiles = platform.surface.find_tiles_filtered({{-5, -5}, {5, 5}})
-    for _, tile in pairs(tiles) do tile.order_deconstruction(storage.PVE_enemy_force) end
+    for _, tile in pairs(tiles) do tile.order_deconstruction(game.forces[faction] ) end
 
     --FORCE GENERATE A BUNCH OF CHUNKS
-    if ship == "END" then
+    if ship.name == "END" then --TEMP
         platform.surface.request_to_generate_chunks({0,0}, 10)
         platform.surface.force_generate_chunk_requests()
     end
@@ -368,11 +376,11 @@ local function build_ship(platform, ship)
     local inventory = game.create_inventory(1)
     local stack = inventory[1]
     stack.set_stack({name = "blueprint"})
-    if npc_ships[ship].bp_string ~= "" and npc_ships[ship].bp_string ~= nil then 
-        stack.import_stack(npc_ships[ship].bp_string)
+    if ship.bp_string ~= "" and ship.bp_string ~= nil then 
+        stack.import_stack(ship.bp_string)
         local entities = stack.build_blueprint{
             surface = platform.surface,
-            force = storage.PVE_enemy_force,
+            force = faction,
             position = {0,0},
             build_mode = defines.build_mode.forced,
         }
@@ -432,25 +440,81 @@ local function build_ship(platform, ship)
             end
         end
     end
+
     --ADD LOOT AND REPAIR PACKS TO SHIPS INVENTORY
-    for _, item in pairs(npc_ships[ship].cargo) do
+    local cargo = ship.cargo
+    if ship.cargo_variants ~= nil then
+        if bind_variant_attributes == false or variant > #ship.cargo_variants then variant = math.random(1, #ship.cargo_variants) end
+        for _, item in pairs(ship.cargo_variants[variant]) do
+            table.insert(cargo, item)
+        end
+    end
+    for _, item in pairs(cargo) do
         platform.hub.get_inventory(defines.inventory.hub_main).insert(item)
     end
+
+    --SET THE SCHEDULE
+    local schedule = platform.get_schedule()
+    if ship.schedule ~= nil then
+        while schedule.get_record({schedule_index = 1}) ~= nil do
+            schedule.remove_record({schedule_index = 1})
+        end
+        if ship.schedule.type == "procedural" then
+            local stops = {}
+            local destinations = {}
+            if ship.schedule.planets_only == true then
+                for name, prototype in pairs(prototypes.space_location) do
+                    if prototype.type == "planet" then
+                        destinations[name] = prototype
+                    end
+                end
+            else
+                destinations = prototypes.space_location
+            end
+            for key, location in pairs(destinations) do
+                local can_add = true
+                if location.asteroid_spawn_definitions ~= nil then
+                    if ship.schedule.exclude_asteroids ~= nil then
+                        for _, asteroid in pairs(location.asteroid_spawn_definitions) do
+                            for help, size in pairs(ship.schedule.exclude_asteroids) do
+                                if string.find(asteroid.asteroid, size) ~= nil then
+                                    can_add = false
+                                end
+                            end
+                        end
+                    end
+                else
+                    can_add = false
+                end
+                if can_add == true then
+                    table.insert(stops, key)
+                end
+            end
+            shuffle(stops)
+            for _, key in pairs(stops) do
+                schedule.add_record({
+                    station = prototypes.space_location[key].name,
+                    wait_conditions = ship.schedule.wait_conditions,
+                })
+            end
+        elseif ship.schedule.type == "static" then
+            if bind_variant_attributes == false or variant > #ship.schedule.variants then variant = math.random(1, #ship.schedule.variants) end
+            for _, stop in pairs(ship.schedule.variants[variant]) do
+                schedule.add_record(stop)
+            end
+        end
+    end
     --TURN ON AUTOMATIC MODE
-    platform.get_schedule().set_stopped(false)
+    schedule.set_stopped(false)
     inventory.destroy()
-    --CHART THE SURFACE FOR ALL FORCES SO IT IS VISIBLE ON THE COMBAT GUI (MOVED TO SHIP_VIEW_CAM)
-    --for _, force in pairs(game.forces) do
-    --    force.chart_all(platform.surface)
-    --end
 end
 
 --HELPER FUNCTION TO GET A RANDOM EMPTY SPACE LOCATION
-local function get_free_space()
+local function get_free_space(faction)
     local free = {}
     local counter = 1
     for key, location in pairs(prototypes.space_location) do
-        if #get_enemies(location, storage.PVE_enemy_force) == 0 then
+        if #get_enemies(location, faction) == 0 then
             local num = 0
             --game.print(location.name)
             --game.print(location.asteroid_spawn_definitions[1].asteroid)
@@ -476,122 +540,45 @@ local function get_free_space()
 end
 
 --HELPER FUNCTION FOR SPAWNING SHIPS
-local function pve_spawn_ship(space_location, ship, num, use_multiplier)
+local function pve_spawn_ship(space_location, faction, ship, num, variant, bind_variant_attributes)
     --game.print("???")
     --game.print("Location: " .. tostring(space_location))
     --game.print("Ship: " .. tostring(ship))
     --game.print("Num: " .. tostring(num))
     --game.print("Use Multiplier: " .. tostring(use_multiplier))
-    if space_location == nil then space_location = get_free_space() end
-    if use_multiplier == true then num = math.ceil(num * storage.enemy_spawn_multiplier) end
+    if space_location == nil then space_location = get_free_space(game.forces[faction]) end
+    if variant == nil and ship.name_variants ~= nil then
+        variant = math.random(1, #ship.name_variants)
+    end
+    if bind_variant_attributes == nil then bind_variant_attributes = false end
     for i = 1, num do
-        local new_platform = storage.PVE_enemy_force.create_space_platform{planet = "nauvis", starter_pack = "space-platform-starter-pack"}
-        if npc_ships[ship].name then
-            new_platform.name = ship
+        local new_platform = game.forces[faction].create_space_platform{planet = "nauvis", starter_pack = "space-platform-starter-pack"}
+        local name = ship.name
+        if ship.name_variants ~= nil then
+            name = ship.name_variants[variant]
+        end
+        if ship.name_only == true then
+            new_platform.name = name
         else
-            new_platform.name = ship .. " " .. new_platform.name
+            new_platform.name = ship.name .. " " .. new_platform.name
         end
         new_platform.apply_starter_pack()
         new_platform.space_location = space_location
-        build_ship(new_platform, ship)
-        storage.PVE_enemy_force.print("Spawned " .. new_platform.name .. " at " .. space_location)
+        build_ship(new_platform, faction, ship, variant, bind_variant_attributes)
+        game.forces[faction].print("Spawned " .. new_platform.name .. " at " .. space_location)
     end
 end
 
---HELPER FUNCTIONS FOR SPAWNING SHIPS RELATED TO PVE PROGRESSION
---[[
-PROGRESSION HAPPENS IN SIX PHASES:
- - 1: DRONES SPAWN EVERY 15 MINUTES.
- - 2: GUNSHIPS SPAWN EVERY HOUR DIVIDED BY THE NUMBER OF PLANETS DISCOVERED. AMBUSHERS SPAWN ON EVERY UNDISCOVERED PLANET.
- - 3: INQUISITORS SPAWN AT AQUILO EVERY 30 MINUTES. 5 ENFORCERS SPAWN AT AQUILO. DRONES AND GUNSHIPS CAN NO LONGER SPAWN.
- - 4: INQUISITORS CAN NO LONGER SPAWN.
- - 5: END SPAWNS AT THE SHATTERED PLANET.
- - 6: DESTROYERS SPAWN AT THE CALAMITY AND CATASTROPHE ASTEROID FIELDS. CAN HAPPEN OUT OF ORDER.
-]]
-
-local function progression_phase_1()
-    if storage.progression > 0 then return end
-    storage.drone_timer.ticks_remaining = storage.drone_timer.default / storage.enemy_cooldown_multiplier
-    storage.can_spawn.drone = true
-    storage.progression = 1
-    pve_spawn_ship(nil, "Drone", 1, true)
-    --game.print("Progression Phase 1 Triggered!")
-end
-
-local function progression_phase_2()
-    if storage.progression > 1 then return end
-    for name, planet in pairs(game.planets) do
-        if not storage.landed_planets[name] then storage.landed_planets[name] = {landed = false} end
-        if storage.landed_planets[name].landed == false and name ~= "aquilo" and name ~= "landed" then
-            --game.print(name .. "is valid")
-            pve_spawn_ship(name, "Ambusher", 1, true)
-        end
+--FUNCTION FOR ADDON MODS TO CALL TO MAKE SPACE PLATFORMS
+remote.add_interface("Space_Warfare_api", {
+    spawn_ship = function(space_location, faction, ship, num, variant, bind_variant_attributes)
+        pve_spawn_ship(space_location, faction, ship, num, variant, bind_variant_attributes)
     end
-    storage.gunship_timer.ticks_remaining = storage.gunship_timer.default / storage.enemy_cooldown_multiplier
-    storage.can_spawn.gunship = true
-    storage.ambushers.created = true
-    storage.progression = 2
-    --game.print("Progression Phase 2 Triggered!")
-end
-
-local function progression_phase_3()
-    if storage.progression > 2 then return end
-    pve_spawn_ship("aquilo", "Enforcer", 5, true)
-    storage.inquisitor_timer.ticks_remaining = storage.inquisitor_timer.default / storage.enemy_cooldown_multiplier
-    storage.enforcers.created = true
-    storage.can_spawn.inquisitor = true
-    storage.can_spawn.drone = false
-    storage.can_spawn.gunship = false
-    storage.progression = 3
-    --game.print("Progression Phase 3 Triggered!")
-end
-
-local function progression_phase_4()
-    if storage.progression > 3 then return end
-    storage.can_spawn.inquisitor = false
-    storage.progression = 4
-    --game.print("Progression Phase 4 Triggered!")
-end
-
-local function progression_phase_5()
-    if storage.progression > 4 then return end
-    pve_spawn_ship("shattered-planet", "END", 1, true)
-    storage.END.created = true
-    storage.progression = 5
-    --game.print("Progression Phase 5 Triggered!")
-end
-
-local function progression_phase_6()
-    if storage.destroyers.created == true then return end
-    pve_spawn_ship("calamity-asteroid-field", "Calamity", 1, true)
-    pve_spawn_ship("catastrophe-asteroid-field", "Catastrophe", 1, true)
-    storage.destroyers.created = true
-    --game.print("Progression Phase 6 Triggered!")
-end
+})
 
 script.on_event(defines.events.on_space_platform_changed_state, function(event)
     --CATCH PLATFORMS THAT DO NOT EXIST
     if not event.platform.surface then return end
-    --SPAWN DESTROYERS AND END WHEN REQUIRED
-    if storage.PVE == true and event.platform.force ~= storage.PVE_enemy_force then
-        if event.platform.space_location then
-            if event.platform.space_location.name == "solar-system-edge" or event.platform.space_location.name == "shattered-planet" then
-                progression_phase_5()
-            end
-        elseif event.platform.space_connection then
-            if event.platform.space_connection.to.name == "calamity-asteroid-field" or event.platform.space_connection.from.name == "calamity-asteroid-field" or event.platform.space_connection.to.name == "catastrophe-asteroid-field" or event.platform.space_connection.from.name == "catastrophe-asteroid-field" then
-                progression_phase_6()
-            elseif event.platform.space_connection.to == "aquilo" or event.platform.space_connection.from == "aquilo" then
-                progression_phase_3()
-            end
-        end
-        --SPAWN DRONES
-        if event.platform.index == 1 then
-            if event.old_state == defines.space_platform_state.waiting_for_starter_pack or event.old_state == defines.space_platform_state.starter_pack_requested or event.old_state == defines.space_platform_state.starter_pack_on_the_way then
-                progression_phase_1()
-            end
-        end
-    end
 
     if event.old_state == defines.space_platform_state.waiting_for_starter_pack or event.old_state == defines.space_platform_state.starter_pack_on_the_way then
         storage.platform_dimensions[event.platform.index] = {left = -4, right = 4, top = -4, bottom = 4}
@@ -714,6 +701,11 @@ script.on_event(defines.events.on_gui_click, function(event)
     end
 end)
 
+script.on_event(defines.events.on_player_changed_surface, function(event)
+    --REFRESH COMBAT GUI
+    build_combat_buttons(game.get_player(event.player_index))
+end)
+
 script.on_event(defines.events.on_entity_died, function(event)
     --KILL SPACE PLATFORMS UNDER BUILDINGS THAT ARE DESTROYED IN COMBAT
     if event.cause == nil then
@@ -808,14 +800,6 @@ script.on_event(defines.events.on_entity_died, function(event)
                         cargo_pod.force_finish_ascending()
                     end
                 end
-            end
-        end
-
-        --UNLOCK THE LEGENDARY ASTEROID CHUNK RECIPE WHEN END IS DEFEATED
-        if storage.PVE == true then
-            if event.entity.surface.platform.name == "END" and event.entity.surface.platform.force == storage.PVE_enemy_force then
-                event.force.technologies["promethium-quality-enhancement"].enabled = true
-                event.force.script_trigger_research("promethium-quality-enhancement")
             end
         end
     end
@@ -962,37 +946,6 @@ local function initialize_storage()
             end
         end
     end
-    --STORAGE FOR PVE SHIP SPAWNING STUFF
-    if settings.startup["Space-Warfare-PVE"].value == true then
-        storage.PVE = settings.startup["Space-Warfare-PVE"].value
-        if not storage.PVE_enemy_force then
-            if game.forces["Space-Warfare-NPC"] then
-                storage.PVE_enemy_force = game.forces["Space-Warfare-NPC"]
-            else
-                storage.PVE_enemy_force = game.create_force("Space-Warfare-NPC")
-            end
-            storage.PVE_enemy_force.unlock_space_location("nauvis")
-            storage.PVE_enemy_force.research_all_technologies()
-            storage.PVE_enemy_force.technologies["promethium-quality-enhancement"].enabled = true
-            storage.PVE_enemy_force.script_trigger_research("promethium-quality-enhancement")
-        end
-        storage.enemy_spawn_multiplier = math.ceil(settings.global["Space-Warfare-PVE-Spawn-Multiplier"].value)
-        storage.enemy_cooldown_multiplier = settings.global["Space-Warfare-PVE-Cooldown-Multiplier"].value
-        if not storage.progression then storage.progression = 0 end
-        if not storage.landed_planets then storage.landed_planets = {landed = false} end
-        if not storage.can_spawn then storage.can_spawn = {drone = false, gunship = false, inquisitor = false} end
-        if not storage.drone_timer then storage.drone_timer = {default = 60*60*15, ticks_remaining = 0} end
-        if not storage.gunship_timer then storage.gunship_timer = {default = 60*60*60, ticks_remaining = 0} end
-        if not storage.ambushers then storage.ambushers = {created = false} end
-        if not storage.inquisitor_timer then storage.inquisitor_timer = {default = 60*60*30, ticks_remaining = 0} end
-        if not storage.enforcers then storage.enforcers = {created = false} end
-        if not storage.destroyers then storage.destroyers = {created = false} end
-        if not storage.END then storage.END = {created = false} end
-        --FOR ENEMY SHIPS THAT SPAWN ONCE AT A LOCATION AND NEVER AGAIN. MULTIPLY THE DEFAULT NUMBER OF SHIPS BY THIS VALUE AND THEN ROUND UP
-        storage.enemy_spawn_multiplier = settings.global["Space-Warfare-PVE-Spawn-Multiplier"].value
-        --FOR ENEMY SHIPS THAT SPAWN EVERY SO OFTEN. DIVIDE THE DEFAULT COOLDOWN BY THIS VALUE
-        storage.enemy_cooldown_multiplier = settings.global["Space-Warfare-PVE-Cooldown-Multiplier"].value
-    end
 end
 
 script.on_init(function()
@@ -1001,46 +954,6 @@ end)
 
 script.on_configuration_changed(function()
     initialize_storage()
-end)
-
-script.on_event(defines.events.on_runtime_mod_setting_changed, function()
-    storage.enemy_spawn_multiplier = math.ceil(settings.global["Space-Warfare-PVE-Spawn-Multiplier"].value)
-    storage.enemy_cooldown_multiplier = settings.global["Space-Warfare-PVE-Cooldown-Multiplier"].value
-end)
-
---GET PLANET DISCOVERY STATS
-local function get_discovered_planets_count()
-    local get_discovered_planets_count = table_size(storage.landed_planets) - 1
-    --game.print("planets discovered = " .. discovered_planets_count)
-    return get_discovered_planets_count
-end
-
-script.on_event(defines.events.on_player_changed_surface, function(event)
-    local player = game.get_player(event.player_index)
-    --REFRESH COMBAT GUI
-    build_combat_buttons(player)
-    --CONTROL SPAWNING RULES
-    if storage.PVE == true and event.surface_index ~= nil then
-        --local planet_name = game.get_surface(event.surface_index).name
-        local planet_name = game.get_player(event.player_index).physical_surface.name
-        if game.planets[planet_name] then
-            if not storage.landed_planets[planet_name] then
-                local planet = storage.landed_planets[planet_name] or {}
-                planet.landed = true
-                storage.landed_planets[planet_name] = planet
-            end
-            local discovered_planets = get_discovered_planets_count()
-            if discovered_planets == 2 then
-                progression_phase_2()
-            elseif discovered_planets == 4 then
-                progression_phase_3()
-            end
-            if planet_name == "aquilo" then
-                progression_phase_4()
-                progression_phase_6()
-            end
-        end
-    end
 end)
 
 script.on_event(defines.events.on_player_changed_force, function(event)
@@ -1302,36 +1215,6 @@ script.on_event(prototypes.recipe["spore-spreading"].on_crafted_event, function(
 end)
 
 script.on_nth_tick(30, function(event)
-    --SPAWN PVE ROAMING SPACE PLATFORMS
-    if storage.PVE == true then
-        if storage.can_spawn.drone == true then
-            storage.drone_timer.ticks_remaining = storage.drone_timer.ticks_remaining - 30
-            if storage.drone_timer.ticks_remaining <= 0 then
-                local new_ticks_remaining = storage.drone_timer.default / storage.enemy_cooldown_multiplier
-                storage.drone_timer.ticks_remaining = new_ticks_remaining
-                pve_spawn_ship(nil, "Drone", 1, false)
-                --game.print(new_ticks_remaining)
-            end
-        end
-        if storage.can_spawn.gunship == true then
-            storage.gunship_timer.ticks_remaining = storage.gunship_timer.ticks_remaining - 30
-            if storage.gunship_timer.ticks_remaining <= 0 then
-                local new_ticks_remaining = storage.gunship_timer.default / storage.enemy_cooldown_multiplier / get_discovered_planets_count()
-                storage.gunship_timer.ticks_remaining = new_ticks_remaining
-                pve_spawn_ship(nil, "Gunship", 1, false)
-                --game.print(new_ticks_remaining)
-            end
-        end
-        if storage.can_spawn.inquisitor == true then
-            storage.inquisitor_timer.ticks_remaining = storage.inquisitor_timer.ticks_remaining - 30
-            if storage.inquisitor_timer.ticks_remaining <= 0 then
-                local new_ticks_remaining = storage.inquisitor_timer.default / storage.enemy_cooldown_multiplier
-                storage.inquisitor_timer.ticks_remaining = new_ticks_remaining
-                pve_spawn_ship("aquilo", "Inquisitor", 1, false)
-                --game.print(new_ticks_remaining)
-            end
-        end
-    end
     --ADD EJECTED SPACE MINES TO STORAGE
     local target_item_name = "bio-space-mine"
     for _, force in pairs(game.forces) do
@@ -1415,20 +1298,22 @@ commands.add_command("build_combat_interface", {"space-warfare-command.rebuild-i
 end)
 
 commands.add_command("build_ship", {"space-warfare-command.build-ship-desc"}, function(command)
-    if storage.PVE == true then
-        if not command.parameter then
-            game.get_player(command.player_index).print({"space-warfare-command.invalid-ship-and-location"})
-            return
-        end
-        local parameters = {}
-        for word in string.gmatch(command.parameter, "%S+") do
-            table.insert(parameters, word)
-        end
+    if not command.parameter then
+        game.get_player(command.player_index).print({"space-warfare-command.invalid-ship-and-location"})
+        return
+    end
+    local parameters = {}
+    for word in string.gmatch(command.parameter, "%S+") do
+        table.insert(parameters, word)
+    end
+    local faction = parameters[1]
+    if prototypes.mod_data[faction] then
+        local ship = parameters[2] or nil
+        local location = parameters[3] or nil
+        local variant = tonumber(parameters[4]) or nil
+        local bind_variant_attributes
 
-        local ship = parameters[1]
-        local location = parameters[2] or nil
-
-        if npc_ships[ship] == nil then
+        if prototypes.mod_data[faction].data[ship] == nil then
             game.get_player(command.player_index).print({"space-warfare-command.invalid-ship"})
             return
         end
@@ -1437,48 +1322,12 @@ commands.add_command("build_ship", {"space-warfare-command.build-ship-desc"}, fu
             game.get_player(command.player_index).print({"space-warfare-command.invalid-location"})
             return
         end
-        pve_spawn_ship(location, ship, 1, false)
-    else
-        game.get_player(command.player_index).print({"space-warfare-command.enable-PVP"})
-    end
-end)
 
-commands.add_command("force_end_tech", {"space-warfare-command.give-final-tech"}, function(command)
-    if storage.PVE == true then
-        game.get_player(command.player_index).force.technologies["promethium-quality-enhancement"].enabled = true
-        game.get_player(command.player_index).force.script_trigger_research("promethium-quality-enhancement")
-    else
-        game.get_player(command.player_index).print({"space-warfare-command.enable-PVP"})
-    end
-end)
-
-commands.add_command("force_PVE_progression", {"space-warfare-command.force-progression"}, function(command)
-    if storage.PVE == true then
-        if command.parameter == "1" then
-            storage.progression = 0
-            progression_phase_1()
-        elseif command.parameter == "2" then
-            storage.progression = 1
-            progression_phase_2()
-        elseif command.parameter == "3" then
-            storage.progression = 2
-            progression_phase_3()
-        elseif command.parameter == "4" then
-            storage.progression = 3
-            progression_phase_4()
-        elseif command.parameter == "5" then
-            storage.progression = 4
-            progression_phase_5()
-        elseif command.parameter == "6" then
-            storage.destroyers.created = false
-            progression_phase_6()
+        if parameters[5] == "true" then
+            bind_variant_attributes = true
         else
-            --game.get_player(command.player_index).print("Enter a valid progression level 1-6.")
-            game.get_player(command.player_index).print({"space-warfare-command.invalid-progression"})
+            bind_variant_attributes = false
         end
-    else
-        --game.get_player(command.player_index).print("Enable PVE in Mod Settings-Space Warfare to use this command.")
-        game.get_player(command.player_index).print({"space-warfare-command.enable-PVP"})
-        
+        pve_spawn_ship(location, faction, prototypes.mod_data[faction].data[ship], 1, variant, bind_variant_attributes)
     end
 end)

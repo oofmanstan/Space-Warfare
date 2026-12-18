@@ -4,7 +4,6 @@ require("prototypes.combat.projectile")
 require("prototypes.combat.entities")
 require("prototypes.combat.ship_killer")
 require("prototypes.buildings.radar")
-require("prototypes.space.asteroid-quality-enhancement")
 require("prototypes.technology.tech")
 require("prototypes.combat.bio_space_mine")
 require("prototypes.combat.tungsten_reinforced_wall")
@@ -87,11 +86,8 @@ data:extend{{
 --SIMULATIONS
 local space_warfare_menu_simulations = require("__Space-Warfare__/menu-simulations/menu-simulations")
 
-
 --data.raw["utility-constants"]["default"].main_menu_simulations = {}
 local main_menu_simulations = data.raw["utility-constants"]["default"].main_menu_simulations
-
-
 
 main_menu_simulations.space_warfare_light_combat = space_warfare_menu_simulations.space_warfare_light_combat
 main_menu_simulations.space_warfare_electrocution = space_warfare_menu_simulations.space_warfare_electrocution
