@@ -739,9 +739,11 @@ script.on_event(defines.events.on_entity_died, function(event)
         local destinations = {}
         local total_free_space = 0
         for _, enemy in pairs(enemies) do
-            local free_space = enemy.hub.get_inventory(defines.inventory.hub_main).count_empty_stacks()
-            table.insert(destinations, {platform = enemy, space = free_space})
-            total_free_space = total_free_space + free_space
+            if enemy.hub then
+                local free_space = enemy.hub.get_inventory(defines.inventory.hub_main).count_empty_stacks()
+                table.insert(destinations, {platform = enemy, space = free_space})
+                total_free_space = total_free_space + free_space
+            end
         end
         local ratio = loot_count / total_free_space
         local planet = nil

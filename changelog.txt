@@ -1,4 +1,9 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.7.1
+Date: 19. 12. 2026
+  Bugfixes:
+    - Fixed a crash when a space platform dies while there is a space platform requesting a starter pack at the same space location.
+---------------------------------------------------------------------------------------------------
 Version: 0.7.0
 Date: 18. 12. 2026
   Bugfixes:
