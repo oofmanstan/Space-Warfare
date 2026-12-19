@@ -46,17 +46,19 @@ Miscellaneous Features:
 
  - Support for modded gun turrets.
 
+ - Support for NPC faction addon mods.
+
  - More to come!
 
 
 ![Space Platform Combat](https://raw.githubusercontent.com/oofmanstan/Space-Warfare/main/portal_images/Demo.webp)
 
 
-Space Warfare now has an optional PVE mode that adds NPC enemy space platforms and progression to the singleplayer experience!
-Enable "PVE Mechanics and Enemies" in Mod Settings -> Space Warfare when playing singleplayer or cooperative multiplayer for the full experience.*
-Space Warfare is intended for use in a PVP setting where each team starts on a different planet, so the PVE mechanics are disabled by default.
+Space Warfare's PVE features from previous versions are now thier own mod!
+Download Terraforgers for the full experience in singleplayer or cooperative multiplayer.*
+Space Warfare is intended for use in a PVP setting where each team starts on a different planet.
 For a mod that provides this functionality, see the mod [Planet-PvP](https://mods.factorio.com/mod/Planet-PvP) by SpRiTz708.
 
 *PVE not intended for use in competitive multiplayer. May cause lag.
 
-Special thanks to TAc_oNite for the art of the S.K.I. and the Energy discharge capsule launcher.
+Special thanks to TAc_oNite for the art of the S.K.I, Energy discharge capsule launcher, and Bio space mine tech icon.
