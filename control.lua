@@ -559,7 +559,7 @@ local function pve_spawn_ship(space_location, faction, ship, num, variant, bind_
         end
         if ship.name_only == true then
             new_platform.name = name
-        else
+        elseif name ~= nil then
             new_platform.name = ship.name .. " " .. new_platform.name
         end
         new_platform.apply_starter_pack()
@@ -731,7 +731,7 @@ script.on_event(defines.events.on_entity_died, function(event)
         end
     end
     --MAKE SPACE PLATFORM HUBS DROP LOOT TO THE ENEMIES AND PLANET
-    if event.entity.name == "space-platform-hub" then
+    if event.entity.name == "space-platform-hub" and event.entity.surface.platform.space_location ~= nil then
         local loot = event.entity.get_inventory(defines.inventory.hub_main)
         loot.sort_and_merge()
         local loot_count = #loot - loot.count_empty_stacks(true)

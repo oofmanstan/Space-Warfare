@@ -1,6 +1,8 @@
 ---------------------------------------------------------------------------------------------------
 Version: 0.7.0
-Date: 17. 12. 2026
+Date: 18. 12. 2026
+  Bugfixes:
+    - Fixed a crash when a space platform dies while transiting a space route.
   Major Features:
     - Split Space Warfare into the core and PVE mods.
     - Space Warfare now supports addon mods adding PVE content.
