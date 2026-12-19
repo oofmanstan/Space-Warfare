@@ -55,7 +55,7 @@ Miscellaneous Features:
 
 
 Space Warfare's PVE features from previous versions are now thier own mod!
-Download Terraforgers for the full experience in singleplayer or cooperative multiplayer.*
+Download [Terraforgers](https://mods.factorio.com/mod/Terraforgers) for the full experience in singleplayer or cooperative multiplayer.*
 Space Warfare is intended for use in a PVP setting where each team starts on a different planet.
 For a mod that provides this functionality, see the mod [Planet-PvP](https://mods.factorio.com/mod/Planet-PvP) by SpRiTz708.
 
