@@ -54,10 +54,11 @@ Miscellaneous Features:
 ![Space Platform Combat](https://raw.githubusercontent.com/oofmanstan/Space-Warfare/main/portal_images/Demo.webp)
 
 
-Space Warfare's PVE features from previous versions are now thier own mod!
-Download [Terraforgers](https://mods.factorio.com/mod/Terraforgers) for the full experience in singleplayer or cooperative multiplayer.*
-Space Warfare is intended for use in a PVP setting where each team starts on a different planet.
-For a mod that provides this functionality, see the mod [Planet-PvP](https://mods.factorio.com/mod/Planet-PvP) by SpRiTz708.
+Space Warfare's PVE features from previous versions are now their own mod!  
+Download [Terraforgers](https://mods.factorio.com/mod/Terraforgers) for the full experience in singleplayer or cooperative multiplayer.*  
+If you want to make your own NPC addon mod, check out [Space Warfare NPC Template](https://mods.factorio.com/mod/Space-Warfare-NPC-Template).  
+Space Warfare is intended for use in a PVP setting where each team starts on a different planet.  
+For a mod that provides this functionality, see the mod [Planet-PvP](https://mods.factorio.com/mod/Planet-PvP) by SpRiTz708.  
 
 *PVE not intended for use in competitive multiplayer. May cause lag.
 
