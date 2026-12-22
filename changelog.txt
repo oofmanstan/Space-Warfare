@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.7.2
+Date: 20. 12. 2026
+  Major Features:
+    - Changed the fire control system to automatically target the newest enemy ship when possible instead of the oldest.
+    - Fixed a bug with the blockade system that caused space platforms to not resume their journeys properly in automatic mode after breaking a blockade.
+---------------------------------------------------------------------------------------------------
 Version: 0.7.1
 Date: 19. 12. 2026
   Bugfixes:

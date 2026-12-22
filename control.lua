@@ -40,7 +40,7 @@ local function get_blockaded(platform)
         if blockaded == true then
             if platform.paused == false then
                 storage.platform_resume_trip[platform.index] = {resume_when_no_blockade = true}
-            elseif platform.paused == true then
+            elseif platform.paused == true and storage.platform_resume_trip[platform.index].resume_when_no_blockade == false then
                 storage.platform_resume_trip[platform.index] = {resume_when_no_blockade = false}
             end
             platform.paused = true
@@ -325,7 +325,7 @@ local function target_enemies(fcs)
                 end
                 section = control_behavior.add_section()
                 section.set_slot(1, {value = {type = "virtual", name = "space-warfare-signal", quality = "normal"}, min = #enemies})
-                shoot_on(fcs.surface.platform, enemies[1])
+                shoot_on(fcs.surface.platform, enemies[#enemies])
             elseif #enemies == 0 then
                 local section = control_behavior.get_section(1)
                 local slot = section.get_slot(1)
