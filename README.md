@@ -19,6 +19,9 @@ Planetary Defense:
 
  - The Ship-killer Kinetic Impactor (S.K.I.) is a guided missile designed to engage and destroy space platforms. When launched from a rocket silo with the destination set to orbit, the S.K.I. targets and attempts to destroy a random space platform in orbit of the planet it was launched from. Only space platforms with higher than normal rarity hubs are able to withstand a hit by the S.K.I.
 
+Automation:
+ - The fire control system is a computer inside an armored box that automatically selects a target whenever targets are available and engages it in combat. The combat menu is still usable when the fire control system is active, and the crosshair buttons can still be used to end combat or change targets like normal. The fire control system will also switch targets automatically when an enemy ship is destroyed. The fire control system can also output circuit network signals showing when combat is active and the number of enemy space platforms present at its space location.
+
 Looting:
 
  - When a space platform is destroyed by any means, the contents of its hub inventory will be divided amongst any enemy space platforms at its location. If a space platform is destroyed in orbit of a planet and there is not enough space in the enemy space platforms to send all of its loot to, it will drop down to the planet in cargo pods somewhere within 500 tiles of 0, 0.
