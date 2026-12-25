@@ -63,6 +63,56 @@ for key, planet in pairs(data.raw["planet"]) do
         else 
             planet_icon_scale = 1
         end
+
+        --GET PLANET ICON IF IT IS AS AN ICON OR ICONS[1]
+        local planet_icon_small
+        if planet.icon then
+            planet_icon_small = {
+                icon = planet.icon,
+                icon_size = 64 * planet_icon_scale,
+                scale = .5,
+            }
+        else
+            planet_icon_small = {
+                icon = planet.icons[1].icon,
+                icon_size = 64 * planet_icon_scale,
+                scale = .5,
+                tint = planet.icons[1].tint,
+            }
+        end
+        local planet_icon_high_orbit
+        if planet.icon then
+            planet_icon_high_orbit = {
+                icon = planet.icon,
+                icon_size = 64 * planet_icon_scale,
+                scale = 2,
+                shift = {0,8},
+            }
+        else
+            planet_icon_high_orbit = {
+                icon = planet.icons[1].icon,
+                icon_size = 64 * planet_icon_scale,
+                scale = 2,
+                shift = {0,8},
+                tint = planet.icons[1].tint,
+            }
+        end
+        local planet_icon_approach
+        if planet.icon then
+            planet_icon_approach = {
+                icon = planet.icon,
+                icon_size = 64 * planet_icon_scale,
+                scale = 1,
+            }
+        else
+            planet_icon_approach = {
+                icon = planet.icons[1].icon,
+                icon_size = 64 * planet_icon_scale,
+                scale = 1,
+                tint = planet.icons[1].tint,
+            }
+        end
+
         local asteroids = planet.asteroid_spawn_definitions
         for num, orbit in pairs(OrbitsList) do
             local name = planet.name .. orbit.name
@@ -78,7 +128,18 @@ for key, planet in pairs(data.raw["planet"]) do
                 name = name,
                 localised_name = {"", letter, "-O-", tostring(num)},
                 starmap_icon = "__Space-Warfare__/graphics/icons/starmap/high-orbit.png",
-                icon = "__space-age__/graphics/icons/solar-system-edge.png",
+                --icon = "__space-age__/graphics/icons/solar-system-edge.png",
+                icons = {
+                    {
+                        icon = "__base__/graphics/icons/signal/signal_O.png",
+                        shift = {-18,-16},
+                    },
+                    {
+                        icon = "__base__/graphics/icons/signal/signal_" .. tostring(num) .. ".png",
+                        shift = {18,-16},
+                    },
+                    planet_icon_small,
+                },
                 starmap_icon_size = 512,
                 auto_save_on_first_trip = false,
                 --subgroup = "satellites",
@@ -123,7 +184,17 @@ for key, planet in pairs(data.raw["planet"]) do
                 name = name,
                 localised_name = {"", letter, "-A-", tostring(num)},
                 starmap_icon = "__Space-Warfare__/graphics/icons/starmap/approach.png",
-                icon = "__space-age__/graphics/icons/solar-system-edge.png",
+                icons = {
+                    {
+                        icon = "__base__/graphics/icons/signal/signal_A.png",
+                        shift = {-18,-16},
+                    },
+                    {
+                        icon = "__base__/graphics/icons/signal/signal_" .. tostring(num) .. ".png",
+                        shift = {18,-16},
+                    },
+                    planet_icon_small,
+                },
                 starmap_icon_size = 512,
                 auto_save_on_first_trip = false,
                 --subgroup = "satellites",
@@ -155,38 +226,6 @@ for key, planet in pairs(data.raw["planet"]) do
         planet.platform_surface_render_parameters.platform_backdrop.position = planet_position
         
         --ORBITAL LOCATION TECHS
-
-        --GET PLANET ICON IF IT IS AS AN ICON OR ICONS[1]
-        local planet_icon_high_orbit
-        if planet.icon then
-            planet_icon_high_orbit = {
-                icon = planet.icon,
-                icon_size = 64 * planet_icon_scale,
-                scale = 2,
-            }
-        else
-            planet_icon_high_orbit = {
-                icon = planet.icons[1].icon,
-                icon_size = 64 * planet_icon_scale,
-                scale = 2,
-                tint = planet.icons[1].tint,
-            }
-        end
-        local planet_icon_approach
-        if planet.icon then
-            planet_icon_approach = {
-                icon = planet.icon,
-                icon_size = 64 * planet_icon_scale,
-                scale = 1,
-            }
-        else
-            planet_icon_approach = {
-                icon = planet.icons[1].icon,
-                icon_size = 64 * planet_icon_scale,
-                scale = 1,
-                tint = planet.icons[1].tint,
-            }
-        end
         local planet_icon_paths
         if planet.icon then
             planet_icon_paths = {
