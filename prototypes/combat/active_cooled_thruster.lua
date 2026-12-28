@@ -109,6 +109,7 @@ data:extend({
             }
         },
         subgroup = "space-platform",
+        default_import_location = "aquilo",
         order = "f[thruster]",
         inventory_move_sound = thruster_item.inventory_move_sound,
         pick_sound = thruster_item.pick_sound,

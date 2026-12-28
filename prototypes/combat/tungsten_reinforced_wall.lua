@@ -1,6 +1,7 @@
 
 local tungsten_wall = table.deepcopy(data.raw["wall"]["stone-wall"])
 tungsten_wall.name = "tungsten-reinforced-wall"
+tungsten_wall.icons = {{icon = "__Space-Warfare__/graphics/entity/wall/wall.png",}}
 tungsten_wall.max_health = 450
 tungsten_wall.minable = {mining_time = tungsten_wall.minable.mining_time, result = "tungsten-reinforced-wall"}
 tungsten_wall.surface_conditions = {{property = "gravity", max = 0}}
@@ -312,6 +313,7 @@ data:extend({
 {
     type = "item",
     name = "tungsten-reinforced-wall",
+    default_import_location = "vulcanus",
     icons = {{
         icon = "__Space-Warfare__/graphics/entity/wall/wall.png",
     }},

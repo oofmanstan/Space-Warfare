@@ -152,6 +152,7 @@ data:extend({
     name = "bio-space-mine",
     icon = "__Space-Warfare__/graphics/icons/bio-space-mine.png",
     subgroup = "defensive-structure",
+    default_import_location = "gleba",
     stack_size = 50,
     weight = 10000,
 },

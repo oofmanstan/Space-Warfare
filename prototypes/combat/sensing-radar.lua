@@ -8,7 +8,7 @@ local sensing_radar =
     show_recipe_icon_on_map = false,
     orientation_to_variation = true,
     use_mirroring = true,
-    icon = "__base__/graphics/icons/big-electric-pole.png",
+    icon = "__Space-Warfare__/graphics/icons/remote-sensing-telescope-icon.png",
     flags = {"placeable-neutral", "placeable-player", "player-creation"},
     tall = true,
     match_animation_speed_to_activity = false,
@@ -115,15 +115,16 @@ data:extend({
         type = "item",
         name = "sensing-radar",
         stack_size = 1,
-        icon = "__Space-Warfare__/graphics/icons/remote-sensing-telescope-icon.png", --TODO: CHANGE THIS TO A CUSTOM ICON
+        icon = "__Space-Warfare__/graphics/icons/remote-sensing-telescope-icon.png",
         subgroup = "space-related",
+        default_import_location = "aquilo",
         weight = 1000000,
         place_result = "sensing-radar"
     },
     {
         type = "recipe",
         name = "sensing-radar",
-        icon = "__Space-Warfare__/graphics/icons/remote-sensing-telescope-icon.png", --TODO: CHANGE THIS TO A CUSTOM ICON
+        icon = "__Space-Warfare__/graphics/icons/remote-sensing-telescope-icon.png",
         energy_required = 20,
         enabled = false,
         ingredients =

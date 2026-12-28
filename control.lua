@@ -29,14 +29,28 @@ end
 local function get_blockaded(platform)
     local blockaded = false
     if platform.valid then
-        if platform.space_location and platform.state == 7 or platform.state == 6 then
-            local enemynum = 0
+
+        local location = platform.last_visited_space_location or platform.space_location
+        local state = platform.state
+        if platform.state == defines.space_platform_state.on_the_path or platform.state == defines.space_platform_state.waiting_for_departure or platform.state == defines.space_platform_state.waiting_at_station or platform.state == defines.space_platform_state.paused then
             for _, force in pairs(game.forces) do
-                if force.name ~= platform.force.name and #force.get_space_platforms(platform.space_location) >= 3 then
+                local enemynum = #force.get_space_platforms(location)
+                if force.name ~= platform.force.name and #force.get_space_platforms(location) >= 3 then
                     blockaded = true
                 end
             end
         end
+
+        --FORCE PLATFORMS TO WAIT AT SPACE LOCATIONS THAT THEY ARE PASSING THROUGH IF THERE IS A BLOCKADE THERE
+        if platform.distance and blockaded == true then
+            local distance = platform.distance
+            if distance > 0.99 then
+                platform.space_location = platform.space_connection.to
+            elseif distance < 0.01 then
+                platform.space_location = platform.space_connection.from
+            end
+        end
+
         if blockaded == true then
             if platform.paused == false then
                 storage.platform_resume_trip[platform.index] = {resume_when_no_blockade = true}

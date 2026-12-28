@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.7.4
+Date: 27. 15. 2026
+  Bugfixes:
+    - Fixed a bug that caused space platforms traveling through a space location on the way to another space location without stopping to not be stopped by a blockade.
+    - Changed the default import location for every planet-specific item to match the planets that they come from.
+    - Fixed a bug causing some custom entities to show the wrong icon in the alert when damaged or destroyed.
+---------------------------------------------------------------------------------------------------
 Version: 0.7.3
 Date: 25. 12. 2026
   Minor Features:

@@ -1,6 +1,8 @@
 --ENERGY DISCHARGE CAPSULE LAUNCHER
 local energy_discharge_capsule_launcher = table.deepcopy(data.raw["electric-turret"]["tesla-turret"])
 energy_discharge_capsule_launcher.name = "energy-discharge-capsule-launcher"
+energy_discharge_capsule_launcher.icon = "__Space-Warfare__/graphics/icons/turret_icon.png"
+energy_discharge_capsule_launcher.minable = {mining_time = 1, result = "energy-discharge-capsule-launcher"}
 energy_discharge_capsule_launcher.type = "ammo-turret"
 energy_discharge_capsule_launcher.subgroup = "turret"
 energy_discharge_capsule_launcher.fast_replaceable_group = "energy-discharge-capsule-launcher"
@@ -286,6 +288,7 @@ data:extend({
             }
         },
         ammo_category = "discharge-capsule",
+        default_import_location = "fulgora",
         subgroup = "ammo",
         stack_size = 100,
         weight = 20000,
@@ -356,6 +359,7 @@ data:extend({
         stack_size = 20,
         weight = 200000,
         subgroup = "turret",
+        default_import_location = "fulgora",
         place_result = "energy-discharge-capsule-launcher",
     }
 })
