@@ -720,6 +720,21 @@ script.on_event(defines.events.on_player_changed_surface, function(event)
     build_combat_buttons(game.get_player(event.player_index))
 end)
 
+--HELPER FUNCTION FOR DECREASING THE STORED SIZE OF SPACE PLATFORMS
+local function tile_destruction(tile, platform)
+    local position = tile.position
+    local size = storage.platform_dimensions[platform.index]
+    --game.print("top = " .. size.top)
+    --game.print("bottom = " .. size.bottom)
+    --game.print("left = " .. size.left)
+    --game.print("right = " .. size.right)
+    if #platform.surface.find_tiles_filtered{name = "space-platform-foundation", area = {{position.x, size.top},{position.x, size.bottom}}} == 0 and position.x == size.right then size.right = position.x - 1
+    elseif #platform.surface.find_tiles_filtered{name = "space-platform-foundation", area = {{position.x, size.top},{position.x, size.bottom}}} == 0 and position.x == size.left then size.left = position.x + 1 end
+    if #platform.surface.find_tiles_filtered{name = "space-platform-foundation", area = {{position.y, size.left},{position.y, size.right}}} == 0 and position.y == size.bottom then size.bottom = position.y - 1
+    elseif #platform.surface.find_tiles_filtered{name = "space-platform-foundation", area = {{position.y, size.left},{position.y, size.right}}} == 0 and position.y == size.top then size.top = position.y + 1 end
+    storage.platform_dimensions[platform.index] = {top = size.top, bottom = size.bottom, left = size.left, right = size.right}
+end
+
 script.on_event(defines.events.on_entity_died, function(event)
     --KILL SPACE PLATFORMS UNDER BUILDINGS THAT ARE DESTROYED IN COMBAT
     if event.cause == nil then
@@ -740,6 +755,7 @@ script.on_event(defines.events.on_entity_died, function(event)
                 if tile and tile.name == "space-platform-foundation" then
                     --game.print("ligma")
                     event.entity.surface.platform.damage_tile({position = position, damage = 50})
+                    tile_destruction(tile, event.entity.surface.platform)
                 end
             end
         end
@@ -841,18 +857,25 @@ script.on_event(defines.events.on_entity_damaged, function(event)
         local min_x = storage.platform_dimensions[storage.platform_dummies[shooter_platform.index].target_surface.index].left
         local max_x = storage.platform_dimensions[storage.platform_dummies[shooter_platform.index].target_surface.index].right
         local spawnx = math.random(min_x -5, max_x + 5) + (math.random(-100, 100) / 100)
-        local spawny = math.random(-50, 0) - 300
+        local spawny
+        if storage.performance_mode == false then
+            spawny = math.random(-50, 0) - 300
+        else
+            spawny = -10 + storage.platform_dimensions[storage.platform_dummies[shooter_platform.index].target_surface.index].top
+        end
         if turret.prototype.attack_parameters.ammo_categories[1] == "bullet" and turret.valid then
-            turret.surface.create_entity{
-                name = "fake_bullet",
-                position = {turret.position.x, turret.position.y - 1},
-                snap_to_grid = false,
-                force = turret.force,
-                source = turret,
-                target = {turret.position.x + math.random(-5, 5), -500},
-                speed = 3,
-                base_damage_modifiers = {damage_modifier = 1, damage_addition = event.original_damage_amount, radius_modifier = 1}
-            }
+            if storage.performance_mode == false then
+                turret.surface.create_entity{
+                    name = "fake_bullet",
+                    position = {turret.position.x, turret.position.y - 1},
+                    snap_to_grid = false,
+                    force = turret.force,
+                    source = turret,
+                    target = {turret.position.x + math.random(-5, 5), -500},
+                    speed = 3,
+                    base_damage_modifiers = {damage_modifier = 1, damage_addition = event.original_damage_amount, radius_modifier = 1}
+                }
+            end
             target_platform.create_entity{
                 name = "real_bullet",
                 position = {spawnx,spawny},
@@ -935,6 +958,12 @@ script.on_event(defines.events.on_script_trigger_effect, function(event)
     end
 end)
 
+script.on_event(defines.events.on_runtime_mod_setting_changed, function(event)
+    if event.setting == "Space-Warfare-Performance-Mode" then
+        storage.performance_mode = settings.global[event.setting].value
+    end
+end)
+
 local function initialize_storage()
     --INITIALIZE COMBAT INTERFACE FOR ALL PLAYTERS THAT DON'T HAVE IT
     for _, player in pairs(game.players) do
@@ -951,6 +980,7 @@ local function initialize_storage()
     if not storage.turret_ignore then storage.turret_ignore = {ignore = nil} end
     if not storage.radar_timer then storage.radar_timer = {ticks_remaining = 0} end
     if not storage.platform_resume_trip then storage.platform_resume_trip = {resume_when_no_blockade = false} end
+    storage.performance_mode = settings.global["Space-Warfare-Performance-Mode"]
     --INITIALIZE STORAGE FOR ALL PLATFORMS THAT DON'T HAVE IT
     for _, force in pairs(game.forces) do
         if force.platforms then
@@ -1014,17 +1044,7 @@ end)
 --DECREASE THE STORED VALUE OF THE SIZE OF SPACE PLATFORMS
 script.on_event(defines.events.on_space_platform_mined_tile, function(event)
     for _, tile in pairs(event.tiles) do
-        local position = tile.position
-        local size = storage.platform_dimensions[event.platform.index]
-        --game.print("top = " .. size.top)
-        --game.print("bottom = " .. size.bottom)
-        --game.print("left = " .. size.left)
-        --game.print("right = " .. size.right)
-        if #event.platform.surface.find_tiles_filtered{name = "space-platform-foundation", area = {{position.x, size.top},{position.x, size.bottom}}} == 0 and position.x == size.right then size.right = position.x - 1
-        elseif #event.platform.surface.find_tiles_filtered{name = "space-platform-foundation", area = {{position.x, size.top},{position.x, size.bottom}}} == 0 and position.x == size.left then size.left = position.x + 1 end
-        if #event.platform.surface.find_tiles_filtered{name = "space-platform-foundation", area = {{position.y, size.left},{position.y, size.right}}} == 0 and position.y == size.bottom then size.bottom = position.y - 1
-        elseif #event.platform.surface.find_tiles_filtered{name = "space-platform-foundation", area = {{position.y, size.left},{position.y, size.right}}} == 0 and position.y == size.top then size.top = position.y + 1 end
-        storage.platform_dimensions[event.platform.index] = {top = size.top, bottom = size.bottom, left = size.left, right = size.right}
+        tile_destruction(tile, event.platform)
     end
 end)
 

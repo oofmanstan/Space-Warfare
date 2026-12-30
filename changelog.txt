@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.7.5
+Date: 29. 15. 2026
+  Bugfixes:
+    - Fixed an issue with tile destruction of space platforms.
+  Minor Features:
+    - Added a new setting: Performance Mode. Performance mode increases performance during large space battles by reducing the number of projectiles and making them spawn closer to space platforms.
+---------------------------------------------------------------------------------------------------
 Version: 0.7.4
 Date: 27. 15. 2026
   Bugfixes:
