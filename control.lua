@@ -30,8 +30,22 @@ local function get_blockaded(platform)
     local blockaded = false
     if platform.valid then
 
-        local location = platform.last_visited_space_location or platform.space_location
+        local location = platform.space_location
         local state = platform.state
+        --A PLATFORM IN FLIGHT IS ONLY STOPPED WHERE IT JUST LEFT OR IS ABOUT TO ARRIVE, NOT HALF WAY
+        if not location and platform.space_connection and platform.distance then
+            if platform.distance > 0.99 then location = platform.space_connection.to
+            elseif platform.distance < 0.01 then location = platform.space_connection.from
+            end
+        end
+        if not location then
+            --WAS IT HELD BY A BLOCKADE THAT IS FAR BEHIND NOW?
+            if platform.paused and storage.platform_resume_trip[platform.index] and storage.platform_resume_trip[platform.index].resume_when_no_blockade == true then
+                storage.platform_resume_trip[platform.index] = {resume_when_no_blockade = false}
+                platform.paused = false
+            end
+            return false
+        end
         if platform.state == defines.space_platform_state.on_the_path or platform.state == defines.space_platform_state.waiting_for_departure or platform.state == defines.space_platform_state.waiting_at_station or platform.state == defines.space_platform_state.paused then
             for _, force in pairs(game.forces) do
                 local enemynum = #force.get_space_platforms(location)
