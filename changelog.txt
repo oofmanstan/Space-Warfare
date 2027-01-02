@@ -1,13 +1,22 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.7.6
+Date: 02. 01. 2027
+  Bugfixes:
+    - Fixed an issue with the radar GUI not updating correctly for players that are spectating a space platform belonging to another team.
+    - Fixed an issue with blockades causing space platforms without a fire control system to behave incorrectly when attempting to leave a blockade in certain situations.
+    - Fixed an issue with space platforms sometimes teleporting to back to the location they just left if a blockade is detected there.
+  Minor Features:
+    - Added compatibility with mods that add parallel hidden space connections.
+---------------------------------------------------------------------------------------------------
 Version: 0.7.5
-Date: 29. 15. 2026
+Date: 29. 12. 2026
   Bugfixes:
     - Fixed an issue with tile destruction of space platforms.
   Minor Features:
     - Added a new setting: Performance Mode. Performance mode increases performance during large space battles by reducing the number of projectiles and making them spawn closer to space platforms.
 ---------------------------------------------------------------------------------------------------
 Version: 0.7.4
-Date: 27. 15. 2026
+Date: 27. 12. 2026
   Bugfixes:
     - Fixed a bug that caused space platforms traveling through a space location on the way to another space location without stopping to not be stopped by a blockade.
     - Changed the default import location for every planet-specific item to match the planets that they come from.

@@ -50,8 +50,8 @@ end
 --BLOCKADE DETECTION
 local function get_blockaded(platform)
     local blockaded = false
-    if platform.valid then
-
+    if platform then
+        if not platform.valid then return false end
         local location = platform.last_visited_space_location or platform.space_location
         local state = platform.state
         if platform.state == defines.space_platform_state.on_the_path or platform.state == defines.space_platform_state.waiting_for_departure or platform.state == defines.space_platform_state.waiting_at_station or platform.state == defines.space_platform_state.paused then
@@ -144,6 +144,11 @@ end
 
 --UI THAT IS ADDED ON TO THE SPACE PLATFORM HUB GUI
 local function build_combat_buttons(player)
+    local is_blockaded = false
+    if player.physical_surface.platform then
+        --game.print(player.surface.platform.name)
+        is_blockaded = get_blockaded(player.surface.platform)
+    end
     local list_table = player.gui.relative.frame.list_frame
     if list_table == nil then
         --game.print("vro")
@@ -164,11 +169,6 @@ local function build_combat_buttons(player)
     local detected_platforms_counter = 0
     if player.surface.platform == nil then return end
     local platformlocation = player.surface.platform.space_location
-    local is_blockaded = false
-    if player.physical_surface.platform then
-        --game.print(player.surface.platform.name)
-        is_blockaded = get_blockaded(player.surface.platform)
-    end
     if is_blockaded == true then
         local is_blockaded_label = scroll_pane.add{type = "label", name = "is_blockaded_label", caption={"space-warfare-gui.ship_is_blockaded"}, style = "bold_label"}
     end
@@ -1235,7 +1235,7 @@ end
 script.on_event(prototypes.recipe["cooling"].on_crafted_event, function(event)
     if not storage.radar_timer[event.entity.surface.platform.index] then storage.radar_timer[event.entity.surface.platform.index] = {ticks_remaining = 60*10}
     else storage.radar_timer[event.entity.surface.platform.index].ticks_remaining = 60*10 end
-    for _, player in pairs(game.forces[event.entity.force.name].players) do
+    for _, player in pairs(game.players) do
         if event.entity.surface == player.surface and player.gui.screen.sensing_frame then
             build_sensing_gui(player, event.entity)
         end
