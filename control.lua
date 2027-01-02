@@ -29,25 +29,28 @@ end
 local function get_blockaded(platform)
     local blockaded = false
     if platform.valid then
+        local location = platform.space_location or nil
 
-        local location = platform.last_visited_space_location or platform.space_location
-        local state = platform.state
-        if platform.state == defines.space_platform_state.on_the_path or platform.state == defines.space_platform_state.waiting_for_departure or platform.state == defines.space_platform_state.waiting_at_station or platform.state == defines.space_platform_state.paused then
-            for _, force in pairs(game.forces) do
-                local enemynum = #force.get_space_platforms(location)
-                if force.name ~= platform.force.name and #force.get_space_platforms(location) >= 3 then
-                    blockaded = true
-                end
+        if platform.space_connection then
+            if platform.distance > 0.99 then
+                location = platform.space_connection.to
+            elseif platform.distance < 0.01 then
+                location = platform.space_connection.from
+            else
+                location = nil
             end
         end
 
-        --FORCE PLATFORMS TO WAIT AT SPACE LOCATIONS THAT THEY ARE PASSING THROUGH IF THERE IS A BLOCKADE THERE
-        if platform.distance and blockaded == true then
-            local distance = platform.distance
-            if distance > 0.99 then
-                platform.space_location = platform.space_connection.to
-            elseif distance < 0.01 then
-                platform.space_location = platform.space_connection.from
+        if platform.state == defines.space_platform_state.on_the_path or platform.state == defines.space_platform_state.waiting_for_departure or platform.state == defines.space_platform_state.waiting_at_station or platform.state == defines.space_platform_state.paused then
+            if location then
+                for _, force in pairs(game.forces) do
+                    local enemynum = #force.get_space_platforms(location)
+                    if force.name ~= platform.force.name and enemynum >= 3 then
+                        blockaded = true
+                        --FORCE PLATFORMS TO WAIT AT SPACE LOCATIONS THAT THEY ARE PASSING THROUGH IF THERE IS A BLOCKADE THERE
+                        platform.space_location = location
+                    end
+                end
             end
         end
 
