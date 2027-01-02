@@ -16,6 +16,28 @@ local function get_enemies(space_location, friendly_force)
     return enemies
 end
 
+--SPACE CONNECTIONS BY THE NAME PLAYERS KNOW THEM BY
+--OTHER MODS CAN HAVE HIDDEN TWINS OF A CONNECTION WITH THE SAME TWO ENDS, FOR EXAMPLE WITH ANOTHER LENGTH, AND MOVE PLATFORMS TO THEM.
+--MINES AND THE SPACE TELESCOPE TREAT A HIDDEN TWIN AS THE VISIBLE CONNECTION. PROTOTYPES DO NOT CHANGE, SO THE LIST IS MADE ONCE.
+local visible_connections
+local function get_place_name(platform)
+    if platform.space_location then return platform.space_location.name end
+    local connection = platform.space_connection
+    if not connection then return nil end
+    if not connection.hidden then return connection.name end
+    if not visible_connections then
+        visible_connections = {}
+        for name, other in pairs(prototypes.space_connection) do
+            if not other.hidden then
+                local from, to = other.from.name, other.to.name
+                visible_connections[from .. "/" .. to] = visible_connections[from .. "/" .. to] or name
+                visible_connections[to .. "/" .. from] = visible_connections[to .. "/" .. from] or name
+            end
+        end
+    end
+    return visible_connections[connection.from.name .. "/" .. connection.to.name] or connection.name
+end
+
 --TABLE SHUFFLER
 local function shuffle(tbl)
     for i = #tbl, 2, -1 do
@@ -1102,23 +1124,31 @@ local function build_sensing_gui(player, entity)
 
     --GET ALL RELEVANT CONNECTIONS AND LOCATIONS
     local adjecent_list = {}
+    local already_listed = {}
+    local function list_once(name, localised_name) --TWO CONNECTIONS CAN HAVE THE SAME ENDS, GUI ELEMENT NAMES MUST BE UNIQUE
+        if already_listed[name] then return end
+        already_listed[name] = true
+        table.insert(adjecent_list, {name, localised_name})
+    end
     if player.surface.platform.space_location then
         local location_or_connection = player.surface.platform.space_location
-        table.insert(adjecent_list, {location_or_connection.name, location_or_connection.localised_name})
+        list_once(location_or_connection.name, location_or_connection.localised_name)
         for name, connection in pairs(prototypes.space_connection) do
-            if connection.to == location_or_connection then
-                table.insert(adjecent_list, {connection.name, connection.localised_name})
-                table.insert(adjecent_list, {connection.from.name, connection.from.localised_name})
+            if connection.hidden then
+                --NOT ON THE MAP, PLATFORMS ON IT COUNT FOR THE VISIBLE CONNECTION, SEE get_place_name
+            elseif connection.to == location_or_connection then
+                list_once(connection.name, connection.localised_name)
+                list_once(connection.from.name, connection.from.localised_name)
             elseif connection.from == location_or_connection then
-                table.insert(adjecent_list, {connection.name, connection.localised_name})
-                table.insert(adjecent_list, {connection.to.name, connection.to.localised_name})
+                list_once(connection.name, connection.localised_name)
+                list_once(connection.to.name, connection.to.localised_name)
             end
         end
     else
         local location_or_connection = player.surface.platform.space_connection
-        table.insert(adjecent_list, {location_or_connection.name, location_or_connection.localised_name})
-        table.insert(adjecent_list, {location_or_connection.to.name, location_or_connection.to.localised_name})
-        table.insert(adjecent_list, {location_or_connection.from.name, location_or_connection.from.localised_name})
+        list_once(get_place_name(player.surface.platform), location_or_connection.localised_name)
+        list_once(location_or_connection.to.name, location_or_connection.to.localised_name)
+        list_once(location_or_connection.from.name, location_or_connection.from.localised_name)
     end
     for num, adjecent_location_or_connection in pairs(adjecent_list) do
         --game.print(adjecent_location_or_connection)
@@ -1158,13 +1188,7 @@ local function build_sensing_gui(player, entity)
         for _, force in pairs(game.forces) do
             if force.platforms then
                 for _, platform in pairs(force.platforms) do
-                    local place_name
-                    local distance
-                    if platform.space_connection then
-                        place_name = platform.space_connection.name
-                    elseif platform.space_location then
-                        place_name = platform.space_location.name
-                    end
+                    local place_name = get_place_name(platform)
                     if place_name == adjecent_location_or_connection[1] and platform.index ~= player.surface.platform.index then
                         --DUMMY_FLOW IS TO MAKE THIS WORK WITH THE CAMERA CODE OF THE ATTACK GUI
                         local dummy_flow = location_connection_frame.add{type = "flow", direction = "horizontal", name = platform.index}
@@ -1274,11 +1298,12 @@ script.on_nth_tick(30, function(event)
                     end
                     --game.print(target_item_name .. " = " .. storage.space_mines[platform.space_location.name].amount)
                 elseif platform.space_connection ~= nil then
-                    if not storage.space_mines[platform.space_connection.name] then storage.space_mines[platform.space_connection.name] = {} end
-                    if storage.space_mines[platform.space_connection.name].amount == nil then
-                        storage.space_mines[platform.space_connection.name].amount = counter
-                    elseif storage.space_mines[platform.space_connection.name].amount ~= nil then
-                        storage.space_mines[platform.space_connection.name].amount = storage.space_mines[platform.space_connection.name].amount + counter
+                    local place_name = get_place_name(platform)
+                    if not storage.space_mines[place_name] then storage.space_mines[place_name] = {} end
+                    if storage.space_mines[place_name].amount == nil then
+                        storage.space_mines[place_name].amount = counter
+                    elseif storage.space_mines[place_name].amount ~= nil then
+                        storage.space_mines[place_name].amount = storage.space_mines[place_name].amount + counter
                     end
                     --game.print(target_item_name .. " = " .. storage.space_mines[platform.space_connection.name].amount)
                 end
@@ -1304,14 +1329,12 @@ script.on_nth_tick(30, function(event)
                     storage.spore_timer[platform.index].ticks_remaining = storage.spore_timer[platform.index].ticks_remaining - 30
                 else
                     --GETS THE LOCATION OR CONNECTION OF THE SPACE PLATFORM
-                    if platform.space_location then location = platform.space_location
-                    elseif platform.space_connection then location = platform.space_connection
-                    end
+                    location = get_place_name(platform)
 
-                    if storage.space_mines[location.name] and storage.space_mines[location.name].amount > 0 then
-                        --game.print(storage.space_mines[location.name].amount)
-                        local num = math.floor((storage.space_mines[location.name].amount / 100) + 1)
-                        storage.space_mines[location.name].amount = storage.space_mines[location.name].amount - num
+                    if location and storage.space_mines[location] and storage.space_mines[location].amount > 0 then
+                        --game.print(storage.space_mines[location].amount)
+                        local num = math.floor((storage.space_mines[location].amount / 100) + 1)
+                        storage.space_mines[location].amount = storage.space_mines[location].amount - num
                         for _ = 0, num, 1 do
                             local x = math.random(platform_size.left - 25, platform_size.right + 25)
                             local random_orientation = math.random()
